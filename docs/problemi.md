@@ -42,3 +42,10 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 | Un titolo guardato non compare su Trakt | Guardato meno dell'80% (resta "in corso"), oppure aperto da una riga di Stream4Me | Normale: compare in "Continua a guardare". Apri i titoli dalle schede di TMDb Helper per la registrazione completa. |
 | *Trakt authorization could not be completed… paused for five minutes* | Codice non inserito in tempo o annullato | Aspetta 5 minuti e rilancia **Collega Trakt**. Le autorizzazioni già valide non si perdono. |
 | Errore `Invalid setting type` di TMDb Helper nel log | Errore interno di TMDb Helper quando cambiano le sue impostazioni | Innocuo: non blocca nulla. |
+
+## Errori innocui nel log
+
+| Messaggio | Da dove viene |
+|---|---|
+| `can only concatenate str (not "NoneType")` in `plugin.video.s4me/service.py`, `move_videolibrary` | Servizio di Stream4Me: va in errore quando cambia un'impostazione e la libreria di Stream4Me non è configurata. Il ponte spegne e riaccende *Cerca informazioni su TMDB* durante ogni ricerca (come fa la ricerca globale di Stream4Me), quindi il messaggio compare a ogni ricerca. Non blocca nulla. |
+| `GetDirectory - Error getting plugin://plugin.video.themoviedb.helper/?info=trakt_recommendations…` | Riga personale vuota (Trakt senza dati): la skin la nasconde. |
