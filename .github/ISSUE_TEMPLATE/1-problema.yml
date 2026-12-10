@@ -1,0 +1,87 @@
+name: Qualcosa non funziona
+description: Errore, blocco, home vuota, riproduzione che non parte, Configura tutto che si ferma…
+labels: [problema]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie della segnalazione. Prima di tutto dai un'occhiata a [Problemi e soluzioni](https://github.com/Lurpigi/kodi-stile-stremio/blob/main/docs/problemi.md).
+
+        **Non incollare dati personali**: token o codici di Trakt, password, indirizzi IP, nomi utente. Nel log cercali e sostituiscili con `***`.
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa succede
+      description: Cosa hai fatto, cosa ti aspettavi, cosa è successo invece.
+      placeholder: |
+        Apro "Le bizzarre avventure di JoJo" 6x02 da Continua a guardare, premo Riproduci…
+        Mi aspettavo la finestra delle fonti, invece…
+    validations:
+      required: true
+  - type: textarea
+    id: passi
+    attributes:
+      label: Come riprodurlo
+      description: I passi per far succedere di nuovo il problema, se lo sai.
+      placeholder: |
+        1. Home › Serie TV › Continua a guardare
+        2. OK sul poster, poi Riproduci
+        3. …
+  - type: dropdown
+    id: dove
+    attributes:
+      label: Dove
+      options:
+        - Home e righe
+        - Finestra delle fonti / ricerca
+        - Riproduzione
+        - Trakt (scrobbling, Continua a guardare, consigliati)
+        - Configura tutto / Collega Trakt
+        - Installazione
+        - Altro
+    validations:
+      required: true
+  - type: dropdown
+    id: dispositivo
+    attributes:
+      label: Dispositivo
+      options:
+        - Android TV / Google TV (TV)
+        - Android TV / Google TV (box o chiavetta)
+        - Fire TV (Fire OS)
+        - Windows
+        - Linux
+        - macOS
+        - Altro
+    validations:
+      required: true
+  - type: input
+    id: modello
+    attributes:
+      label: Modello e RAM
+      placeholder: es. TV Philips 2019, 1 GB di RAM, ARM 32 bit
+  - type: input
+    id: versioni
+    attributes:
+      label: Versioni
+      description: Si leggono in Impostazioni › Info di sistema e in Add-on › I miei add-on.
+      placeholder: Kodi 21.3, S4Me Ponte 0.4.0, Stream4Me 1.x, TMDb Helper 6.x, skin Arctic Zephyr - Reloaded 3.0.3
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log di Kodi
+      description: |
+        Le righe intorno al problema dal file `kodi.log` (su Android: `/sdcard/Android/data/org.xbmc.kodi/files/.kodi/temp/kodi.log`; su Windows: `%APPDATA%\Kodi\kodi.log`).
+        Le righe del ponte iniziano con `[s4me.bridge]`. Togli i dati personali.
+      render: text
+  - type: checkboxes
+    id: controlli
+    attributes:
+      label: Controlli
+      options:
+        - label: Ho letto [Problemi e soluzioni](https://github.com/Lurpigi/kodi-stile-stremio/blob/main/docs/problemi.md).
+          required: true
+        - label: Ho tolto token, password e altri dati personali da quello che ho incollato.
+          required: true

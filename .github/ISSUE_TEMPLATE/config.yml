@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problemi e soluzioni già noti
+    url: https://github.com/Lurpigi/kodi-stile-stremio/blob/main/docs/problemi.md
+    about: Controlla qui prima di aprire una segnalazione.
+  - name: Un sito di Stream4Me non funziona
+    url: https://github.com/stream4me/addon/issues
+    about: Se il sito non va nemmeno aprendolo da Stream4Me, il problema è di Stream4Me, non del ponte.

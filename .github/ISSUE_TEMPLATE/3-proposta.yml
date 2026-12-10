@@ -1,0 +1,20 @@
+name: Proposta
+description: Un'idea per migliorare la home, la finestra delle fonti, le guide…
+labels: [proposta]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Cosa vorresti
+      description: Descrivi l'idea e cosa risolverebbe nell'uso di tutti i giorni.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Alternative che hai provato
+      description: Impostazioni della skin, di TMDb Helper o di Stream4Me che hai già provato.
+  - type: markdown
+    attributes:
+      value: |
+        Il progetto resta senza torrent e non modifica Stream4Me: proposte in quella direzione non vengono accettate.

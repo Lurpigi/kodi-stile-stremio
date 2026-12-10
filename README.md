@@ -50,16 +50,18 @@ La guida completa, passo per passo da un Kodi appena installato, è in **[docs/i
 ## Documentazione
 
 - [Installazione su un Kodi pulito](docs/installazione.md)
+- [Dispositivi: Android TV, Fire TV, Windows… e cosa comprare](docs/dispositivi.md)
 - [Uso quotidiano](docs/uso.md)
 - [Come funziona](docs/come-funziona.md)
 - [Problemi e soluzioni](docs/problemi.md)
 - [Sviluppo e prove con adb](docs/sviluppo.md)
 - [Novità per versione](CHANGELOG.md)
+- [Contribuire e segnalare problemi](CONTRIBUTING.md)
 
 ## Requisiti provati
 
 - Android TV 9, CPU ARM 32 bit, **1 GB di RAM**, Kodi 21.3: home, ricerca e riproduzione funzionano. Con questa memoria contano gli accorgimenti già inclusi (righe limitate, immagini ridotte).
-- Dovrebbe funzionare su qualsiasi Kodi 21 (Android, Windows, Linux), ma è stato provato solo sulla TV qui sopra.
+- Dovrebbe funzionare su qualsiasi Kodi 21 (Android, Fire TV con Fire OS, Windows, Linux), ma è stato provato solo sulla TV qui sopra. Dettagli in [dispositivi](docs/dispositivi.md); le Fire TV nuove con Vega OS **non** possono installare Kodi.
 - Kodi 22 "Piers" è ancora in release candidate: non è stato provato.
 
 ## Avvertenze

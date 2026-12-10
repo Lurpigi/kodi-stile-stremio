@@ -21,6 +21,8 @@ Usa la **versione stabile più recente**: oggi è la 21.3. Kodi 22 "Piers" è an
 
 Nel dubbio prova prima l'arm64: se la TV risponde "app non installata", usa l'armeabi-v7a. Per installare un APK sulla TV puoi usare l'app *Downloader* oppure una chiavetta USB e un file manager.
 
+**Fire TV o Windows?** Vedi [dispositivi.md](dispositivi.md) per come installare Kodi; dal passo 2 in poi è tutto uguale.
+
 Hai già Kodi 21.2 o precedente? Installa la 21.3 sopra la vecchia: le impostazioni restano.
 
 Al primo avvio Kodi chiede il permesso di accedere ai file: concedilo.

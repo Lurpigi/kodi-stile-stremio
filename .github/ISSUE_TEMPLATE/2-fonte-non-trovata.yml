@@ -1,0 +1,56 @@
+name: Titolo o episodio non trovato
+description: La finestra delle fonti non trova un film, una serie o un episodio che su Stream4Me c'è.
+labels: [ricerca]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prima verifica che il titolo ci sia davvero: apri **Stream4Me**, cerca il titolo a mano e controlla che il sito lo abbia (e che l'episodio parta).
+        Se nemmeno da Stream4Me funziona, il problema è del sito: segnalalo a [Stream4Me](https://github.com/stream4me/addon/issues).
+
+        Qui non si chiedono link o contenuti: solo il nome del titolo, così si può capire perché il ponte non lo abbina.
+  - type: input
+    id: titolo
+    attributes:
+      label: Titolo come appare in TMDb Helper
+      placeholder: Le bizzarre avventure di JoJo · S06E02
+    validations:
+      required: true
+  - type: input
+    id: tmdb
+    attributes:
+      label: Link a themoviedb.org
+      placeholder: https://www.themoviedb.org/tv/45790
+  - type: input
+    id: sito
+    attributes:
+      label: Sito di Stream4Me che lo ha
+      placeholder: AnimeUnity
+    validations:
+      required: true
+  - type: input
+    id: titolo-sito
+    attributes:
+      label: Come lo chiama il sito
+      description: Il nome esatto nella lista di Stream4Me, con la stagione o la "parte" se c'è.
+      placeholder: Le bizzarre avventure di JoJo - Steel Ball Run (ITA)
+    validations:
+      required: true
+  - type: dropdown
+    id: risultato
+    attributes:
+      label: Cosa mostra la finestra delle fonti
+      options:
+        - Nessuna fonte da quel sito
+        - Il sito c'è, ma l'episodio sbagliato
+        - Il sito c'è con "scegli l'episodio" invece dell'episodio diretto
+        - La ricerca non finisce mai
+        - Altro
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Righe del log
+      description: Le righe `[s4me.bridge]` della ricerca (opzionale, ma aiuta molto). Togli i dati personali.
+      render: text
