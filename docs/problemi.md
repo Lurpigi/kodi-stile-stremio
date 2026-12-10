@@ -23,6 +23,13 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 | Riga di StreamingCommunity/AnimeUnity vuota | Il sito ha cambiato indirizzo o menu | Aggiorna Stream4Me; se resta vuota, l'elemento in `tools/s4me_liste.json` va ricavato di nuovo ([sviluppo.md](sviluppo.md)). |
 | Nessun poster, solo titoli | TMDB lento o non raggiungibile | Riprova più tardi; controlla la connessione. |
 
+## Uscita e avvio
+
+| Problema | Causa | Soluzione |
+|---|---|---|
+| Uscendo da Kodi (Spegni › Esci) la TV resta ferma qualche secondo, e riaprendo subito Kodi sembra bloccato | Fino alla 0.4.0 il ponte restava in memoria dopo ogni ricerca e Kodi doveva ucciderlo in chiusura | Corretto nella 0.5.0: Kodi si chiude in circa 6 s. Se succede ancora, cerca `didn't stop in 5 seconds` nel log e segnala quale addon è. |
+| Dopo l'accensione le righe ci mettono 30–50 s a riempirsi | La skin carica tutte le righe di tutte le voci di menu insieme, tre alla volta; su una TV lenta ogni riga di TMDb Helper costa 8–20 s | Normale sulla TV da 1 GB. Le righe di Stream4Me partono dalla cache del ponte; le altre restano in cache 24 ore e le volte successive sono immediate. Una TV più veloce riduce molto questo tempo. |
+
 ## Ricerca e riproduzione
 
 | Problema | Causa | Soluzione |
@@ -31,7 +38,8 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 | Ricerca completata · 0 fonti | Nessun sito attivo ha il titolo, o lo chiama in modo molto diverso | Usa **Cerca a mano in Stream4Me** in fondo alla finestra. |
 | Fonte "… · scegli l'episodio" | Il sito non numera gli episodi in modo affidabile | Scegli dall'elenco: l'episodio cercato è già evidenziato. |
 | Episodio sbagliato su un sito | Numerazione insolita del sito | Segnala titolo, stagione, episodio e sito con le righe `[s4me.bridge]` del log. Nel frattempo scegli un'altra fonte. |
-| Ricerca lenta | Molti siti attivi, o serie con moltissimi episodi | Riduci i canali in **Stream4Me › Impostazioni › Ricerca**. Le fonti compaiono comunque appena pronte. |
+| Ricerca lenta | Molti siti attivi, o serie con moltissimi episodi | **S4Me Ponte › Siti in cui cercare**: lascia solo i siti che usi. Le fonti compaiono comunque appena pronte. |
+| Un anime non si trova (0 fonti) | Con i soli siti predefiniti manca il sito che lo ha | Aggiungi AnimeSaturn o AnimeWorld in **Siti in cui cercare**, oppure **Cerca a mano in Stream4Me**. |
 | Notifica *Errore: vedi kodi.log* | Errore nel ponte o in un sito | Cerca `Traceback` vicino alle righe `[s4me.bridge]`. |
 | Dopo la scelta della fonte non succede nulla | Il sito non risponde o non ha server validi | Torna indietro e scegli un'altra fonte. |
 
@@ -47,5 +55,7 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 
 | Messaggio | Da dove viene |
 |---|---|
-| `can only concatenate str (not "NoneType")` in `plugin.video.s4me/service.py`, `move_videolibrary` | Servizio di Stream4Me: va in errore quando cambia un'impostazione e la libreria di Stream4Me non è configurata. Il ponte spegne e riaccende *Cerca informazioni su TMDB* durante ogni ricerca (come fa la ricerca globale di Stream4Me), quindi il messaggio compare a ogni ricerca. Non blocca nulla. |
+| `can only concatenate str (not "NoneType")` in `plugin.video.s4me/service.py`, `move_videolibrary` | Servizio di Stream4Me: va in errore quando cambia un'impostazione e la libreria di Stream4Me non è configurata. Fino alla 0.4.0 compariva a ogni ricerca del ponte; dalla 0.5.0 il ponte non cambia più impostazioni durante la ricerca. Non blocca nulla. |
+| `update check failed: HTTP Error 404` | Controllo aggiornamenti con la repo privata: normale finché non è pubblica. |
+| `get_ua_list` con `Traceback` all'avvio | Servizio di Stream4Me (aggiornamento degli user agent). Non blocca nulla. |
 | `GetDirectory - Error getting plugin://plugin.video.themoviedb.helper/?info=trakt_recommendations…` | Riga personale vuota (Trakt senza dati): la skin la nasconde. |

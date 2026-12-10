@@ -1,5 +1,16 @@
 # Novità
 
+## S4Me Ponte 0.5.0
+
+- **Uscita da Kodi senza blocchi**: dopo una ricerca il ponte restava in memoria (database di Stream4Me mai chiuso) fino all'uscita, quando Kodi doveva ucciderlo. Ora si chiude da solo; Kodi esce in circa 6 s.
+- **Righe di Stream4Me in cache**: si mostrano subito dall'ultima copia e si aggiornano dopo; AnimeUnity da 9,7 s a 1,5 s.
+- **Impostazioni del ponte**: siti in cui cercare, ripristino dei predefiniti, aggiornamenti.
+- **Siti predefiniti** StreamingCommunity e AnimeUnity, impostati la prima volta da Configura tutto (JoJo: da 19 s su 6 siti a 7 s su 2).
+- **Aggiornamenti automatici** dalle release di GitHub, con verifica SHA-256 (servono la repo pubblica e il file `.sha256` nella release).
+- La ricerca non cambia più l'impostazione *Cerca informazioni su TMDB* di Stream4Me (niente più errore `move_videolibrary` a ogni ricerca, righe caricate nel frattempo complete).
+- Anime con parti tipo "2nd Stage": AnimeUnity trova direttamente JoJo Steel Ball Run S06E02; etichetta "Ep. 1 di Steel Ball Run 2nd - 3rd Stage".
+- Il tempo "Ricerca completata in N s" non continua più a salire mentre la finestra resta aperta.
+
 ## S4Me Ponte 0.4.0
 
 - **Configura tutto**: su un Kodi pulito installa TMDb Helper, skin Arctic Zephyr - Reloaded, Skin Shortcuts e Trakt; imposta player, home, skin (menu a sinistra) e `advancedsettings.xml`.

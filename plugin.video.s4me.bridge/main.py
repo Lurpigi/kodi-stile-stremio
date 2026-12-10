@@ -7,6 +7,10 @@ URL accettati:
   plugin://plugin.video.s4me.bridge/?mode=lista&item=<parte dopo "?" di un URL S4Me>   (widget leggeri)
   plugin://plugin.video.s4me.bridge/?mode=setup    "Configura tutto" (vedi setup.py)
   plugin://plugin.video.s4me.bridge/?mode=trakt    collega Trakt
+  plugin://plugin.video.s4me.bridge/?mode=siti     siti usati dalla ricerca (siti.py)
+  plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti   torna a StreamingCommunity e AnimeUnity
+  plugin://plugin.video.s4me.bridge/?mode=aggiorna  controlla gli aggiornamenti (aggiorna.py)
+  plugin://plugin.video.s4me.bridge/?mode=impostazioni
   plugin://plugin.video.s4me.bridge/               menu dell'addon
   aggiungendo &debug=1 a film/episodio la ricerca gira senza finestra e scrive i risultati in kodi.log
 
@@ -59,6 +63,40 @@ def load_s4me():
     from platformcode import config
     sys.path.insert(0, xbmcvfs.translatePath(os.path.join(config.get_runtime_path(), 'lib')))
     os.environ['TMPDIR'] = config.get_temp_file('')
+
+
+def close_s4me():
+    """Chiude il database di Stream4Me.
+
+    Ogni tabella aperta ha un thread di scrittura che resta in attesa finche' non viene
+    chiusa: Kodi aspetta tutti i thread prima di considerare finito un addon, quindi senza
+    questa chiusura il ponte restava in memoria fino all'uscita da Kodi (che poi doveva
+    ucciderlo, rallentando lo spegnimento). S4Me fa lo stesso alla fine di ogni azione.
+    """
+    if 'core' in sys.modules:
+        try:
+            from core import db
+            db.close()
+        except Exception as e:
+            log('db close failed: %s' % e)
+
+
+def no_tmdb_lookups():
+    """Durante la ricerca i siti non chiedono a TMDB i dati di ogni risultato.
+
+    S4Me ottiene lo stesso spegnendo per qualche secondo l'impostazione 'tmdb_active',
+    ma scriverla fa scattare il suo servizio e vale anche per le liste aperte nel frattempo.
+    Qui il cambio vale solo per questo processo del ponte.
+    """
+    from platformcode import config
+    original = config.get_setting
+
+    def get_setting(name, *args, **kwargs):
+        if name == 'tmdb_active' and not args and not kwargs.get('channel') and not kwargs.get('server'):
+            return False
+        return original(name, *args, **kwargs)
+
+    config.get_setting = get_setting
 
 
 _CHANNEL_INFO = {}
@@ -172,24 +210,86 @@ def shrink_item(it):
         it.infoLabels[key] = shrink(it.infoLabels[key], size)
 
 
+LIST_CACHE = 'special://profile/addon_data/plugin.video.s4me.bridge/liste/'
+LIST_FRESH = 20 * 60          # piu' vecchia di cosi': si mostra e poi si aggiorna
+LIST_MAX_AGE = 3 * 24 * 3600  # piu' vecchia di cosi': non si mostra
+
+
+def list_cache_file(key):
+    import hashlib
+    return xbmcvfs.translatePath(LIST_CACHE + hashlib.md5(key.encode('utf-8')).hexdigest() + '.json')
+
+
+def read_list_cache(path):
+    """(elementi serializzati, eta' in secondi), oppure (None, None)."""
+    import json
+    try:
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
+        return data['items'], time.time() - data['time']
+    except (OSError, ValueError, KeyError):
+        return None, None
+
+
+def write_list_cache(path, itemlist):
+    import json
+    xbmcvfs.mkdirs(LIST_CACHE)
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump({'time': time.time(), 'items': [it.tourl() for it in itemlist]}, f)
+    os.replace(tmp, path)
+
+
+def fetch_list(item):
+    from platformcode import platformtools
+    module = platformtools.channelImport(item.channel)
+    itemlist = getattr(module, item.action)(item.clone()) or []
+    for it in itemlist:
+        shrink_item(it)
+    return itemlist
+
+
 def list_s4me():
-    """Lista di un canale S4Me per i widget, con immagini leggere.
+    """Lista di un canale S4Me per i widget, con immagini leggere e cache.
 
     S4Me chiede sempre a TMDB le immagini "original" (anche 4K): su una TV con 1 GB
     di RAM, decodificarne decine per i widget fa chiudere Kodi. Qui il ponte esegue
     la stessa funzione del canale, riduce gli URL delle immagini e fa disegnare la
     lista a S4Me stesso, con link che puntano a S4Me: aprire un elemento e' identico
     ad aprirlo da S4Me.
+
+    Preparare la lista costa diversi secondi (il sito e poi TMDB per ogni elemento),
+    e all'avvio di Kodi tutte le righe si caricano insieme. Per questo l'ultima lista
+    viene salvata: la riga si mostra subito e, se la copia ha piu' di 20 minuti, il
+    ponte la riprepara dopo averla mostrata, pronta per la volta successiva.
     """
     from core.item import Item
     from platformcode import platformtools
+    started = time.time()
     item = Item().fromurl(PARAMS['item'])
-    module = platformtools.channelImport(item.channel)
-    itemlist = getattr(module, item.action)(item) or []
-    for it in itemlist:
-        shrink_item(it)
     sys.argv[0] = 'plugin://%s/' % S4ME_ID  # i link degli elementi vanno a S4Me
+    path = list_cache_file(PARAMS['item'])
+    cached, age = read_list_cache(path)
+    if cached and age < LIST_MAX_AGE:
+        platformtools.render_items([Item().fromurl(u) for u in cached], item)
+        log('lista %s.%s: %d items from cache (%.0f min old) in %.1fs' % (
+            item.channel, item.action, len(cached), age / 60, time.time() - started))
+        if age < LIST_FRESH:
+            return
+        try:                                 # la lista e' gia' a schermo: si aggiorna la copia
+            itemlist = fetch_list(item)
+            if itemlist:
+                write_list_cache(path, itemlist)
+            log('lista %s.%s: cache refreshed, %d items in %.1fs' % (
+                item.channel, item.action, len(itemlist), time.time() - started))
+        except Exception as e:               # sito irraggiungibile: resta la copia di prima
+            log('lista %s.%s: refresh failed: %s' % (item.channel, item.action, e))
+        return
+    itemlist = fetch_list(item)
+    if itemlist:
+        write_list_cache(path, itemlist)
     platformtools.render_items(itemlist, item)
+    log('lista %s.%s: %d items in %.1fs' % (item.channel, item.action, len(itemlist), time.time() - started))
 
 
 # ---------------------------------------------------------------- film ed episodi
@@ -234,27 +334,33 @@ def run_debug(target):
 def play():
     import fonti
     import finestra
+    no_tmdb_lookups()
     target = make_target()
     if PARAMS.get('debug'):
         return run_debug(target)
-    mode = 'movie' if target.kind == 'movie' else 'tvshow'
     search = fonti.Search(target, None)
-    choice = finestra.choose_source(search, heading_for(target), channel_info, 'Cerca a mano in Stream4Me')
-    if choice is None:
-        cancel_resolve()
-        return
-    if choice == 'manual':
-        cancel_resolve()
-        open_manual_search(mode, target.query)
-        return
-    item = choice.item
-    if choice.needs_choice:
-        item = pick_by_hand(choice, target)
-        if item is None:
+    try:
+        choice = finestra.choose_source(search, heading_for(target), channel_info, 'Cerca a mano in Stream4Me')
+        if choice is None:
             cancel_resolve()
-            notify('Nessun episodio trovato su questo sito')
-            return
-    play_with_s4me(item, target)
+        elif choice == 'manual':
+            cancel_resolve()
+            open_manual_search('movie' if target.kind == 'movie' else 'tvshow', target.query)
+        elif not choice.needs_choice:
+            play_with_s4me(choice.item, target)
+        else:
+            item = pick_by_hand(choice, target)
+            if item is None:
+                cancel_resolve()
+                notify('Nessun episodio trovato su questo sito')
+            else:
+                play_with_s4me(item, target)
+    finally:
+        # la riproduzione e' gia' partita: qui si aspettano solo i siti ancora in corso,
+        # poi main() chiude il database di S4Me e il ponte termina davvero
+        search.cancel.set()
+        if not search.wait(30):
+            log('search still running after 30 s')
 
 
 def root_menu():
@@ -264,6 +370,8 @@ def root_menu():
     entries = [
         ('Configura tutto', 'Prima installazione: dipendenze, player, home e skin', base + '?mode=setup'),
         ('Collega Trakt', 'Autorizza TMDb Helper e lo scrobbling di Trakt', base + '?mode=trakt'),
+        ('Siti in cui cercare', 'Meno siti, ricerca piu\' veloce: lascia solo quelli che usi', base + '?mode=siti'),
+        ('Impostazioni del ponte', 'Siti preferiti, aggiornamenti automatici', base + '?mode=impostazioni'),
         ('Apri Stream4Me', 'Il menu originale di Stream4Me', 'plugin://%s/' % S4ME_ID),
     ]
     for label, plot, url in entries:
@@ -274,19 +382,35 @@ def root_menu():
         if not is_folder:                      # azione: Kodi esegue l'addon, non apre una cartella
             li.setProperty('IsPlayable', 'false')
         xbmcplugin.addDirectoryItem(HANDLE, url, li, isFolder=is_folder)
+    xbmcplugin.addSortMethod(HANDLE, xbmcplugin.SORT_METHOD_NONE)
     xbmcplugin.endOfDirectory(HANDLE)
 
 
 def main():
     mode = PARAMS.get('mode')
-    if mode in ('setup', 'trakt'):
+    if mode == 'setup':
         import setup
-        setup.run() if mode == 'setup' else setup.authorize_trakt()
-        return
-    if not PARAMS:
+        load_s4me()
+        setup.run()
+    elif mode == 'trakt':
+        import setup
+        setup.authorize_trakt()
+    elif mode in ('siti', 'siti_predefiniti'):
+        import siti
+        load_s4me()
+        if mode == 'siti':
+            siti.choose(log, notify)
+        else:
+            siti.apply_defaults(log, only_first_time=False)
+            notify('Ricerca su StreamingCommunity e AnimeUnity')
+    elif mode == 'aggiorna':
+        import aggiorna
+        aggiorna.run_kodi(interactive=True)
+    elif mode == 'impostazioni':
+        xbmcaddon.Addon().openSettings()
+    elif not PARAMS:
         root_menu()
-        return
-    if mode == 'lista' and PARAMS.get('item'):
+    elif mode == 'lista' and PARAMS.get('item'):
         load_s4me()
         try:
             list_s4me()
@@ -294,14 +418,12 @@ def main():
             import traceback
             log(traceback.format_exc())
             xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
-        return
-
-    if PARAMS.get('type') not in ('movie', 'episode') or not PARAMS.get('tmdb'):
+    elif PARAMS.get('type') in ('movie', 'episode') and PARAMS.get('tmdb'):
+        load_s4me()
+        play()
+    else:
         cancel_resolve()
         notify('Apri un titolo da TMDb Helper e premi Riproduci')
-        return
-    load_s4me()
-    play()
 
 
 try:
@@ -311,3 +433,5 @@ except Exception:
     log(traceback.format_exc())
     cancel_resolve()
     notify('Errore: vedi kodi.log')
+finally:
+    close_s4me()

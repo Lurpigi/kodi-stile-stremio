@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Crea dist/plugin.video.s4me.bridge-<versione>.zip, installabile da Kodi ("Installa da file zip").
+"""Crea dist/plugin.video.s4me.bridge-<versione>.zip, installabile da Kodi ("Installa da file zip"),
+e accanto il suo .sha256: l'aggiornamento automatico del ponte installa solo zip con checksum giusto.
 
 Uso: python tools/build_zip.py
 """
+import hashlib
 import os
 import re
 import zipfile
@@ -26,7 +28,12 @@ def main():
                 path = os.path.join(folder, name)
                 # dentro lo zip tutto sta nella cartella dell'addon, con "/" come separatore
                 z.write(path, os.path.relpath(path, ROOT).replace(os.sep, '/'))
+    with open(out, 'rb') as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    with open(out + '.sha256', 'w', encoding='utf-8', newline='\n') as f:
+        f.write('%s  %s\n' % (digest, os.path.basename(out)))
     print(out)
+    print(out + '.sha256')
 
 
 if __name__ == '__main__':

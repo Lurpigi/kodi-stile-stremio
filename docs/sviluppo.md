@@ -9,6 +9,10 @@ plugin.video.s4me.bridge/        l'addon (quello che va nello zip)
   fonti.py                       ricerca parallela, riconoscimento titoli/stagioni, episodi
   finestra.py                    finestra delle fonti che si riempie man mano
   setup.py                       "Configura tutto" e "Collega Trakt"
+  siti.py                        siti usati dalla ricerca, predefiniti
+  aggiorna.py                    aggiornamento dalle release di GitHub (verifica SHA-256)
+  service.py                     all'avvio di Kodi: controllo aggiornamenti dopo 90 s
+  resources/settings.xml         Impostazioni del ponte
   resources/setup/               file copiati da Configura tutto
     s4me.json                    player di TMDb Helper
     mainmenu.DATA.xml            menu della home  ┐ generati da tools/genera_home.py
@@ -18,7 +22,7 @@ plugin.video.s4me.bridge/        l'addon (quello che va nello zip)
 tools/
   genera_home.py                 menu e righe della home (modifica qui, poi rigenera)
   s4me_liste.json                elementi di Stream4Me usati come righe
-  build_zip.py                   crea dist/plugin.video.s4me.bridge-<versione>.zip
+  build_zip.py                   crea dist/plugin.video.s4me.bridge-<versione>.zip e il suo .sha256
   dev/rpc.py, dev/ls.sh          JSON-RPC verso Kodi, per le prove
 docs/                            guide
 ```
@@ -27,11 +31,11 @@ docs/                            guide
 
 1. Modifica i file in `plugin.video.s4me.bridge/` (o la home in `tools/genera_home.py`, poi `python tools/genera_home.py`).
 2. Copia i file sulla TV (sotto) e riprova. Le modifiche ai `.py` valgono dalla chiamata successiva, senza riavviare Kodi; per `addon.xml` serve riavviare Kodi.
-3. Per una release: aumenta `version` in `addon.xml`, aggiorna `<news>` e [CHANGELOG.md](../CHANGELOG.md), poi `python tools/build_zip.py` e pubblica lo zip:
+3. Per una release: aumenta `version` in `addon.xml`, aggiorna `<news>` e [CHANGELOG.md](../CHANGELOG.md), poi `python tools/build_zip.py` e pubblica **lo zip e il suo `.sha256`** (l'aggiornamento automatico rifiuta release senza checksum). Il tag deve essere `v<versione>`:
 
 ```
 python tools/build_zip.py
-gh release create v0.4.0 dist/plugin.video.s4me.bridge-0.4.0.zip --title "S4Me Ponte 0.4.0" --notes-file CHANGELOG.md
+gh release create v0.5.0 dist/plugin.video.s4me.bridge-0.5.0.zip dist/plugin.video.s4me.bridge-0.5.0.zip.sha256 --title "S4Me Ponte 0.5.0" --notes-file note.md
 ```
 
 ## adb sulla TV

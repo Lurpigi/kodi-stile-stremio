@@ -55,7 +55,7 @@ La guida completa, passo per passo da un Kodi appena installato, è in **[docs/i
 - [Come funziona](docs/come-funziona.md)
 - [Problemi e soluzioni](docs/problemi.md)
 - [Sviluppo e prove con adb](docs/sviluppo.md)
-- [Novità per versione](CHANGELOG.md)
+- [Novità per versione](CHANGELOG.md) — il ponte si aggiorna da solo dalle release (vedi [uso](docs/uso.md#aggiornamenti-automatici))
 - [Contribuire e segnalare problemi](CONTRIBUTING.md)
 
 ## Requisiti provati

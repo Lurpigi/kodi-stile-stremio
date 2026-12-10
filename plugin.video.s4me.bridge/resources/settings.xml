@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings>
+    <category label="Ricerca">
+        <setting label="Siti in cui cercare" type="action" option="close"
+                 action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=siti)"/>
+        <setting label="Ripristina i siti predefiniti (StreamingCommunity, AnimeUnity)" type="action" option="close"
+                 action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti)"/>
+    </category>
+    <category label="Aggiornamenti">
+        <setting id="auto_update" label="Controlla e installa gli aggiornamenti all'avvio di Kodi" type="bool" default="true"/>
+        <setting label="Controlla adesso" type="action" option="close"
+                 action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=aggiorna)"/>
+    </category>
+    <category label="Configurazione">
+        <setting label="Configura tutto" type="action" option="close"
+                 action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=setup)"/>
+        <setting label="Collega Trakt" type="action" option="close"
+                 action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=trakt)"/>
+        <setting id="default_sites_done" type="bool" default="false" visible="false"/>
+    </category>
+</settings>

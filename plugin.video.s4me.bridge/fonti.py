@@ -99,8 +99,6 @@ class Target(object):
         self.title = it.get(key) or self.title or en.get(key, '')
         date = it.get('release_date' if kind == 'movie' else 'first_air_date') or ''
         self.year = to_int(date[:4]) or self.year
-        for s in it.get('seasons') or []:
-            self.seasons.setdefault(s.get('season_number'), {'names': set(), 'count': s.get('episode_count') or 0})
         for data in (it, en):
             for s in data.get('seasons') or []:
                 n = to_int(s.get('season_number'))
@@ -176,8 +174,9 @@ class Target(object):
                 if len(sn) > len(best) and (' %s ' % sn) in (' %s ' % rest):
                     season, best = num, sn
         rest2 = (' %s ' % rest).replace(' %s ' % best, ' ', 1).strip() if best else rest
-        m = re.search(r'\b(?:parte|part|cour)\s*(\d+)\b', rest2)
-        if m:
+        m = (re.search(r'\b(?:parte|part|cour)\s*(\d+)\b', rest2)
+             or re.search(r'\b(\d+)(?:st|nd|rd|th)\b(?:\s+\d+(?:st|nd|rd|th))*\s*(?:stage|cour|part)\b', rest2))
+        if m:                                   # "Parte 2", "2nd Stage", "2nd 3rd Stage"
             part = int(m.group(1))
             rest2 = rest2.replace(m.group(0), ' ').strip()
         if season is None and rest2:
@@ -221,11 +220,19 @@ class Search(object):
         self._seen = set()
         self._lock = threading.Lock()
         self._next_page = None
+        self._thread = None
 
     # -- avvio
 
     def start(self):
-        threading.Thread(target=self._run, name='s4me-bridge-search').start()
+        self._thread = threading.Thread(target=self._run, name='s4me-bridge-search')
+        self._thread.start()
+
+    def wait(self, timeout):
+        """Aspetta che i siti ancora in corso rispondano (dopo cancel non ne partono altri)."""
+        if self._thread:
+            self._thread.join(timeout)
+        return self.finished
 
     def _run(self):
         from platformcode import config
@@ -242,22 +249,16 @@ class Search(object):
             channels = [c for c, _ in pairs]
             self.channels = pairs
             log('searching "%s" on %d sites: %s' % (item.text, len(channels), channels))
-            # come fa S4Me: i siti non chiedono a TMDB i dati dei risultati
-            tmdb_was = config.get_setting('tmdb_active')
-            config.set_setting('tmdb_active', False)
-            try:
-                with futures.ThreadPoolExecutor(max_workers=self.workers) as pool:
-                    jobs = [pool.submit(self._search_channel, ch, item, mode) for ch in channels]
-                    for job in futures.as_completed(jobs):
-                        with self._lock:
-                            self.done_channels += 1
-                        try:
-                            job.result()
-                        except Exception:
-                            import traceback
-                            log(traceback.format_exc())
-            finally:
-                config.set_setting('tmdb_active', tmdb_was)
+            with futures.ThreadPoolExecutor(max_workers=self.workers) as pool:
+                jobs = [pool.submit(self._search_channel, ch, item, mode) for ch in channels]
+                for job in futures.as_completed(jobs):
+                    with self._lock:
+                        self.done_channels += 1
+                    try:
+                        job.result()
+                    except Exception:
+                        import traceback
+                        log(traceback.format_exc())
         finally:
             self.finished = True
             log('search done in %.1fs, %d sources' % (time.time() - started, self.found))
@@ -301,7 +302,7 @@ class Search(object):
 
     def _is_next_page(self, it):
         t = norm(it.title)
-        return bool(self._next_page) and self._next_page in t or t in ('next page', 'pagina successiva', 'successivo')
+        return (bool(self._next_page) and self._next_page in t) or t in ('next page', 'pagina successiva', 'successivo')
 
     # -- serie: trova l'episodio sul sito
 
@@ -328,8 +329,8 @@ class Search(object):
                 ep, show_label = found
                 label = 'Ep. %s' % (ep_number(ep) or E)
                 variant = self.short_label(show_label)
-                if variant:
-                    label += ' · ' + variant
+                if variant:                     # "Ep. 1 di Steel Ball Run 2nd - 3rd Stage"
+                    label += ' di ' + variant
                 self._emit(Source(ch, ep, lang, label))
             else:
                 r, m = group[0]

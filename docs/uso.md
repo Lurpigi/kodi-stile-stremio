@@ -51,7 +51,15 @@ Casi particolari:
 
 ## Rendere la ricerca più veloce
 
-In **Stream4Me › Impostazioni › Ricerca › Canali inclusi nella ricerca** lascia attivi solo i siti che usi. Tempi misurati sulla TV di prova (1 GB di RAM):
+Il ponte cerca solo sui siti scelti. Di partenza sono **StreamingCommunity** (film e serie) e **AnimeUnity** (anime): "Configura tutto" li imposta la prima volta.
+
+![Siti in cui cercare](img/siti.png)
+
+Per cambiarli: **S4Me Ponte › Siti in cui cercare** (oppure **Impostazioni del ponte › Ricerca**), spunta i siti e premi **OK**. **Ripristina i siti predefiniti** torna a StreamingCommunity e AnimeUnity. È la stessa impostazione di *Stream4Me › Impostazioni › Ricerca › Canali inclusi nella ricerca*: cambiarla in un posto la cambia anche nell'altro.
+
+Meno siti = ricerca più veloce. Sulla TV di prova JoJo S06E02 passa da 19 s su 6 siti a 7 s su 2; Inception da 8 s a 5 s. Se un anime non si trova, aggiungi AnimeSaturn o AnimeWorld, che spesso hanno episodi divisi in modo diverso.
+
+Tempi con 6 siti attivi, misurati sulla TV di prova (1 GB di RAM):
 
 | Titolo | Prima fonte | Tutte le fonti |
 |---|---|---|
@@ -60,3 +68,23 @@ In **Stream4Me › Impostazioni › Ricerca › Canali inclusi nella ricerca** l
 | Frieren S01E05 | — | 9 s |
 | Breaking Bad S02E05 | 10 s | 31 s |
 | One Piece S01E10 (oltre 1000 episodi) | 18 s | 90 s |
+
+## Impostazioni del ponte
+
+**S4Me Ponte › Impostazioni del ponte** (o menu contestuale sull'addon › *Impostazioni*):
+
+![Impostazioni del ponte](img/impostazioni-ponte.png)
+
+| Sezione | Voce | Cosa fa |
+|---|---|---|
+| Ricerca | Siti in cui cercare | Sceglie i siti usati dalla finestra delle fonti. |
+| Ricerca | Ripristina i siti predefiniti | StreamingCommunity e AnimeUnity. |
+| Aggiornamenti | Controlla e installa gli aggiornamenti all'avvio di Kodi | Attivo di serie: un minuto e mezzo dopo l'avvio il ponte controlla le release su GitHub e installa la nuova versione (vedi sotto). |
+| Aggiornamenti | Controlla adesso | Lo stesso controllo, subito, con l'esito a schermo. |
+| Configurazione | Configura tutto, Collega Trakt | Le stesse voci del menu del ponte. |
+
+### Aggiornamenti automatici
+
+Il ponte legge l'ultima release di [questa repo](https://github.com/Lurpigi/kodi-stile-stremio/releases). Se è più nuova di quella installata scarica lo zip, controlla che il suo SHA-256 sia quello pubblicato nella release e lo installa al posto della versione attuale; poi compare la notifica *Aggiornato alla versione …*. Le modifiche valgono dalla ricerca successiva, senza riavviare.
+
+Finché la repo è privata il controllo non può leggere le release e risponde *la repository … non è pubblica o non ha release*: in quel caso aggiorna a mano come spiegato in [installazione.md](installazione.md#da-kodi-già-configurato-aggiornamento-del-ponte).

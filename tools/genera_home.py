@@ -20,7 +20,8 @@ S4ME = 'plugin://plugin.video.s4me/'
 # Ricavate con Files.GetDirectory su ?channel=<canale>&action=mainlist.
 # Passano dal ponte (mode=lista), che riduce le immagini: S4Me usa immagini TMDB
 # "original" (fino al 4K) che su una TV da 1 GB di RAM fanno chiudere Kodi.
-_RAW = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 's4me_liste.json'), encoding='utf-8'))
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 's4me_liste.json'), encoding='utf-8') as _f:
+    _RAW = json.load(_f)
 S4ME_LISTS = {k: 'plugin://plugin.video.s4me.bridge/?mode=lista&item=' + quote(v.split('?', 1)[1], safe='')
               for k, v in _RAW.items()}
 

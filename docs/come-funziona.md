@@ -31,6 +31,10 @@ main.play_with_s4me()            elemento S4Me con action=play_from_library
 Stream4Me: finestra dei server → video        Trakt: scrobbling (script.trakt.ids da TMDb Helper)
 ```
 
+Due dettagli che contano:
+- **TMDB spento solo nel ponte.** Durante la ricerca i siti non devono chiedere a TMDB i dati di ogni risultato. Stream4Me lo ottiene spegnendo per qualche secondo l'impostazione *tmdb_active*; il ponte invece fa rispondere `False` a `config.get_setting('tmdb_active')` solo nel proprio processo (`main.no_tmdb_lookups`), così le righe di Stream4Me caricate nel frattempo non perdono le locandine e il servizio di Stream4Me non scatta.
+- **Chiusura.** Stream4Me apre un database (`core.db`) con un thread di scrittura per tabella, che resta in attesa finché la tabella non viene chiusa. Kodi considera finito un addon solo quando tutti i suoi thread sono finiti: senza `db.close()` il ponte restava in memoria fino all'uscita da Kodi, che doveva poi ucciderlo (uscita lenta e TV che sembrava bloccata alla riapertura). Ora `main.py` aspetta i siti ancora in corso (al massimo 30 s, dopo che il video è già partito) e chiude il database.
+
 ### Riconoscere i risultati (`fonti.Target.match`)
 
 - I nomi validi sono titolo italiano, inglese, originale e alternativi TMDB, normalizzati (minuscole, senza accenti, punteggiatura e tag come `[ITA]`). I titoli alternativi che contengono il nome di una stagione non sono considerati nomi della serie.
@@ -56,6 +60,8 @@ Molti siti anime dividono una stagione TMDB in più "serie" (*Stone Ocean*, *Sto
 ## Righe di Stream4Me leggere (`mode=lista`)
 
 `plugin://plugin.video.s4me.bridge/?mode=lista&item=<elemento S4Me>` esegue la stessa funzione del canale, sostituisce le immagini TMDB `original` con `w500` (poster) e `w1280` (sfondi) e fa disegnare la lista a Stream4Me. I link restano quelli di Stream4Me, quindi aprire un elemento è identico ad aprirlo da Stream4Me.
+
+**Cache.** Preparare una di queste liste costa 7–10 s anche a TV libera (il sito, poi TMDB per ogni elemento), e all'avvio di Kodi la skin carica le righe di tutte le voci di menu insieme, tre alla volta. Il ponte salva l'ultima lista in `userdata/addon_data/plugin.video.s4me.bridge/liste/`: la riga si mostra subito dalla copia (1,5 s invece di 9,7 s per AnimeUnity) e, se la copia ha più di 20 minuti, viene ripreparata dopo essere stata mostrata, pronta per la volta successiva. Una copia più vecchia di 3 giorni non si usa.
 
 Gli elementi usati sono in `tools/s4me_liste.json` (URL di una voce del menu del canale, ricavato con JSON-RPC `Files.GetDirectory` su `plugin://plugin.video.s4me/?channel=<canale>&action=mainlist`).
 
@@ -85,6 +91,11 @@ Percorsi di TMDb Helper 6 usati nelle righe: `sync_ondeck` (Continua a guardare)
 - TMDb Helper con qualità artwork *Media*.
 - `advancedsettings.xml`: `imageres` 540 e `fanartres` 720 (cache immagini più piccola).
 - **Non** usare come riga il menu "Novità" globale di Stream4Me: mostra una finestra di avanzamento a ogni caricamento e in modalità silenziosa va in errore (`specials/news.py`, funzione `novedades`).
+
+## Siti e aggiornamenti
+
+- `siti.py`: i siti della ricerca sono l'impostazione per canale `include_in_global_search` di Stream4Me. La prima esecuzione di Configura tutto la imposta su StreamingCommunity e AnimeUnity (`default_sites_done`, impostazione nascosta del ponte, evita di riscriverla le volte successive).
+- `service.py` + `aggiorna.py`: servizio che aspetta 90 s dopo l'avvio (per non rubare processore al caricamento delle righe), legge `releases/latest` dall'API di GitHub, scarica lo zip e il suo `.sha256`, verifica il checksum, controlla che lo zip contenga solo `plugin.video.s4me.bridge/…`, lo estrae accanto all'addon e scambia le cartelle (con ripristino in caso di errore), poi `UpdateLocalAddons`. Le funzioni di `aggiorna.py` senza "kodi" nel nome non usano Kodi e si provano sul PC.
 
 ## Compatibilità con gli aggiornamenti di Stream4Me
 

@@ -114,7 +114,7 @@ Esci da Kodi (**Spegni › Esci**) e riaprilo: `advancedsettings.xml` viene lett
 ## 11. Impostazioni consigliate di Stream4Me
 
 In **Stream4Me › Impostazioni**:
-- **Ricerca › Canali inclusi nella ricerca**: lascia attivi solo i siti che usi. Il ponte cerca su tutti quelli attivi: meno siti = risultati più veloci.
+- I siti in cui cercare li ha già impostati Configura tutto (StreamingCommunity e AnimeUnity); si cambiano da **S4Me Ponte › Siti in cui cercare**. Vedi [uso.md](uso.md#rendere-la-ricerca-più-veloce).
 - Se TMDB è lento, non disattivare *Cerca informazioni su TMDB*: alcune righe di Stream4Me ne hanno bisogno.
 
 ## 12. Prova
@@ -128,6 +128,8 @@ Se qualcosa non va: [problemi.md](problemi.md).
 ---
 
 ## Da Kodi già configurato (aggiornamento del ponte)
+
+Dalla 0.5.0 il ponte si aggiorna da solo all'avvio di Kodi, se la repo è pubblica (vedi [uso.md](uso.md#aggiornamenti-automatici)). Altrimenti:
 
 1. Scarica il nuovo zip dalle release e installalo da **Installa da file zip** (sovrascrive il vecchio).
 2. Se la release dice che la home è cambiata, rilancia **S4Me Ponte › Configura tutto**.

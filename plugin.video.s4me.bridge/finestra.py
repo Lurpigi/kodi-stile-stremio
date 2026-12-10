@@ -44,6 +44,7 @@ def choose_source(search, heading, channel_info, manual_label):
     win.show()
     monitor = xbmc.Monitor()
     last_status = None
+    elapsed = None                       # durata della ricerca, fissata quando finisce
     try:
         while not win.closed and not monitor.abortRequested():
             if win.ready:
@@ -70,7 +71,9 @@ def choose_source(search, heading, channel_info, manual_label):
                         win.setFocusId(10)
                 total = len(search.channels)
                 if search.finished:
-                    status = 'Ricerca completata in %d s · %d fonti' % (time.time() - started, len(sources))
+                    if elapsed is None:
+                        elapsed = time.time() - started
+                    status = 'Ricerca completata in %d s · %d fonti' % (elapsed, len(sources))
                 elif total:
                     status = 'Cerco su %d siti… %d completati · %d fonti' % (
                         total, search.done_channels, len(sources))
@@ -85,11 +88,7 @@ def choose_source(search, heading, channel_info, manual_label):
             win.close()
         choice = win.choice
         del win
+        search.cancel.set()
     if choice is None:
-        search.cancel.set()
         return None
-    if choice < len(sources):
-        search.cancel.set()
-        return sources[choice]
-    search.cancel.set()
-    return 'manual'
+    return sources[choice] if choice < len(sources) else 'manual'
