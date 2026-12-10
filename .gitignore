@@ -1,0 +1,8 @@
+# Backup della TV: contengono token Trakt e impostazioni personali
+backup-tv/
+# Pacchetti generati (si pubblicano come release)
+dist/
+*.zip
+__pycache__/
+*.pyc
+.claude/

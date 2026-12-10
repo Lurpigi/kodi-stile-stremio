@@ -1,0 +1,12 @@
+{
+    "name": "Stream4Me",
+    "plugin": "plugin.video.s4me.bridge",
+    "priority": 10,
+    "is_resolvable": "true",
+    "assert": {
+        "play_movie": ["tmdb"],
+        "play_episode": ["tmdb", "season", "episode"]
+    },
+    "play_movie": "plugin://plugin.video.s4me.bridge/?type=movie&tmdb={tmdb}&title={title_url}&year={year}",
+    "play_episode": "plugin://plugin.video.s4me.bridge/?type=episode&tmdb={tmdb}&season={season}&episode={episode}&title={showname_url}&year={showyear}"
+}

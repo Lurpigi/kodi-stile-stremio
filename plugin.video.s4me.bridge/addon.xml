@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.s4me.bridge" name="S4Me Ponte" version="0.4.0" provider-name="Lurpigi">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="plugin.video.s4me"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="main.py">
+        <provides>video executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="it_IT">Collega TMDb Helper a Stream4Me</summary>
+        <summary lang="en_GB">Links TMDb Helper to Stream4Me</summary>
+        <description lang="it_IT">Riceve un film o un episodio da TMDb Helper (ID TMDB), lo cerca su tutti i siti di Stream4Me, fa scegliere il sito e passa la riproduzione a Stream4Me. Stream4Me non viene modificato.</description>
+        <description lang="en_GB">Receives a movie or episode from TMDb Helper (TMDB id), searches it on all Stream4Me sites, lets you pick a site and hands playback over to Stream4Me. Stream4Me itself is not modified.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+        <news>0.4.0: "Configura tutto" per installazioni pulite, menu dell'addon, stagione ed episodio passati a Kodi (Trakt registra anche gli anime). 0.3.0: ricerca parallela e progressiva.</news>
+    </extension>
+</addon>

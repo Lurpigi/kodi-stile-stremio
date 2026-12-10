@@ -1,0 +1,5 @@
+<advancedsettings>
+  <!-- TV con 1 GB di RAM: immagini in cache piu piccole -->
+  <imageres>540</imageres>
+  <fanartres>720</fanartres>
+</advancedsettings>

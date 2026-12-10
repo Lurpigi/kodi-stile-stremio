@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Scelta della fonte: la lista si riempie mentre i siti rispondono. -->
+<window>
+    <defaultcontrol always="true">10</defaultcontrol>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="C8000000">white.png</texture>
+        </control>
+        <control type="group">
+            <left>330</left><top>120</top>
+            <control type="image">
+                <left>0</left><top>0</top><width>1260</width><height>840</height>
+                <texture colordiffuse="F2202226">white.png</texture>
+            </control>
+            <control type="image">
+                <left>0</left><top>0</top><width>1260</width><height>96</height>
+                <texture colordiffuse="FF15171A">white.png</texture>
+            </control>
+            <control type="label" id="1">
+                <left>40</left><top>0</top><width>1180</width><height>96</height>
+                <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny>
+            </control>
+            <control type="label" id="2">
+                <left>40</left><top>106</top><width>1180</width><height>50</height>
+                <font>font13</font><textcolor>FF9AA4AE</textcolor><aligny>center</aligny>
+            </control>
+            <control type="list" id="10">
+                <left>20</left><top>166</top><width>1220</width><height>654</height>
+                <onup>10</onup><ondown>10</ondown>
+                <scrolltime>180</scrolltime>
+                <orientation>vertical</orientation>
+                <itemlayout height="109" width="1220">
+                    <control type="image">
+                        <left>20</left><top>10</top><width>89</width><height>89</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture>$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>8</top><width>1060</width><height>50</height>
+                        <font>font13</font><textcolor>FFE6E6E6</textcolor><aligny>center</aligny>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>54</top><width>1060</width><height>46</height>
+                        <font>font13</font><textcolor>FF9AA4AE</textcolor><aligny>center</aligny>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="109" width="1220">
+                    <control type="image">
+                        <left>0</left><top>0</top><width>1220</width><height>109</height>
+                        <texture colordiffuse="FF12A0C8">white.png</texture>
+                        <visible>Control.HasFocus(10)</visible>
+                    </control>
+                    <control type="image">
+                        <left>20</left><top>10</top><width>89</width><height>89</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture>$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>8</top><width>1060</width><height>50</height>
+                        <font>font13</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>54</top><width>1060</width><height>46</height>
+                        <font>font13</font><textcolor>FFF0F0F0</textcolor><aligny>center</aligny>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>
