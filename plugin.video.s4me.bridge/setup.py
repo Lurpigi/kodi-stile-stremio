@@ -6,7 +6,7 @@ Passi, tutti ripetibili:
   2. installa dai repository TMDb Helper, la skin Arctic Zephyr - Reloaded,
      Skin Shortcuts e Trakt (Kodi chiede conferma per ognuno);
   3. copia il player "Stream4Me" in TMDb Helper e lo imposta come predefinito;
-  4. scrive la home (menu e widget) per Skin Shortcuts;
+  4. scrive la home (menu e widget) per Skin Shortcuts, con la Libreria se e' attiva;
   5. attiva la skin con il menu verticale a sinistra;
   6. scrive advancedsettings.xml (immagini in cache piu' leggere), se non esiste;
   7. la prima volta limita la ricerca ai siti predefiniti (siti.py);
@@ -136,6 +136,8 @@ def write_home():
             xbmcvfs.copy(dest, dest + '.bak')   # la prima volta conserva la home precedente
         copy(name, folder)
     xbmcvfs.delete(folder + SKIN + '.hash')     # la skin ricostruisce la home
+    import libreria                             # i file hanno la voce Libreria: resta solo se attiva
+    libreria.apply_menu(libreria.enabled(), log)
 
 
 def confirm_skin_change(monitor):

@@ -1,5 +1,13 @@
 # Novità
 
+## S4Me Ponte 0.6.0
+
+- **Libreria**: nuova voce di menu, tra Anime e Cerca, con la videoteca di Stream4Me a poster (una riga per le serie e una per i film). Si accende e si spegne in Impostazioni del ponte › Home; è spenta di serie.
+- **Aggiungi alla libreria di Stream4Me** nel menu contestuale di film, serie ed episodi (con la Libreria attiva): il ponte trova il titolo sui siti, si sceglie dove, e Stream4Me lo salva. Si toglie dal menu contestuale nella Libreria.
+- Le righe della Libreria si aggiornano da sole quando cambia la videoteca, anche da Stream4Me.
+- Provato sulla TV: Dexter: Resurrection aggiunta dalla riga Di tendenza, episodio 1 avviato dalla Libreria, poi tolta; lo stesso per un film.
+- Per avere la voce non serve rifare la home: basta accendere l'impostazione (dopo aver aggiornato il ponte).
+
 ## S4Me Ponte 0.5.2
 
 - **Anime separati dalle serie**: Continua a guardare e Prossimi episodi delle serie giapponesi stanno ora nel menu Anime, quelli di tutte le altre serie in Serie TV. Si divide per paese d'origine e non per genere, così l'animazione occidentale (I Simpson, Arcane) resta in Serie TV.

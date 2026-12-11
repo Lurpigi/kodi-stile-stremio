@@ -208,8 +208,15 @@ class Source(object):
 
 
 class Search(object):
-    def __init__(self, target, on_source, workers=8):
+    """Ricerca su tutti i siti abilitati.
+
+    whole_title=True (aggiunta alla libreria): per le serie si fermano alla serie, senza
+    cercare l'episodio; per i film tiene solo i risultati che sono gia' il film.
+    """
+
+    def __init__(self, target, on_source, workers=8, whole_title=False):
         self.target = target
+        self.whole_title = whole_title
         self.on_source = on_source
         self.cancel = threading.Event()
         self.channels = []
@@ -296,7 +303,11 @@ class Search(object):
         if self.target.kind == 'movie':
             for r, m in matched:
                 needs = r.action not in ('findvideos', 'play')
-                self._emit(Source(ch, r, item_language(r), quality_tags(r), needs_choice=needs))
+                if not (needs and self.whole_title):
+                    self._emit(Source(ch, r, item_language(r), quality_tags(r), needs_choice=needs))
+        elif self.whole_title:
+            for r, m in matched:               # ogni stagione o parte del sito e' una voce
+                self._emit(Source(ch, r, item_language(r), m['label']))
         else:
             self._resolve_series(ch, module, matched)
 

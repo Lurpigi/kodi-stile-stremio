@@ -11,6 +11,10 @@ URL accettati:
   plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti   torna ai siti predefiniti (siti.DEFAULT_SITES)
   plugin://plugin.video.s4me.bridge/?mode=aggiorna  controlla gli aggiornamenti (aggiorna.py)
   plugin://plugin.video.s4me.bridge/?mode=impostazioni
+  plugin://plugin.video.s4me.bridge/?mode=libreria&tipo=serie|film   righe della Libreria (libreria.py)
+  plugin://plugin.video.s4me.bridge/?mode=libreria_aiuto   come si aggiungono titoli alla Libreria
+  plugin://plugin.video.s4me.bridge/?mode=aggiungi&type=movie|tv&tmdb=<id>[&title=..&year=..]
+                                                   aggiunge il titolo alla videoteca di Stream4Me
   plugin://plugin.video.s4me.bridge/               menu dell'addon
   aggiungendo &debug=1 a film/episodio la ricerca gira senza finestra e scrive i risultati in kodi.log
 
@@ -91,12 +95,16 @@ def no_tmdb_lookups():
     from platformcode import config
     original = config.get_setting
 
+    def restore():
+        config.get_setting = original
+
     def get_setting(name, *args, **kwargs):
         if name == 'tmdb_active' and not args and not kwargs.get('channel') and not kwargs.get('server'):
             return False
         return original(name, *args, **kwargs)
 
     config.get_setting = get_setting
+    return restore
 
 
 _CHANNEL_INFO = {}
@@ -363,6 +371,55 @@ def play():
             log('search still running after 30 s')
 
 
+def add_to_library():
+    """Aggiunge un film o una serie alla videoteca di Stream4Me (menu contestuale, contesto.py).
+
+    Cerca il titolo sui siti come per la riproduzione, ma si ferma al titolo intero: si
+    sceglie il sito (per gli anime anche la stagione o la parte, che sui siti sono titoli
+    separati) e il salvataggio lo fa Stream4Me, come dal suo menu "Aggiungi alla videoteca".
+    """
+    import fonti
+    import finestra
+    from core import tmdb, videolibrarytools
+    from platformcode import platformtools
+    restore = no_tmdb_lookups()
+    target = make_target()
+    search = fonti.Search(target, None, whole_title=True)
+    heading = 'Aggiungi alla libreria: ' + (heading_for(target) if target.kind == 'movie' else target.title)
+    try:
+        choice = finestra.choose_source(search, heading, channel_info, 'Cerca a mano in Stream4Me')
+    finally:
+        search.cancel.set()
+        search.wait(30)
+    if choice is None:
+        return
+    if choice == 'manual':
+        open_manual_search('movie' if target.kind == 'movie' else 'tvshow', target.query)
+        return
+    restore()                           # da qui Stream4Me lavora come sempre, TMDB compreso
+    item = choice.item
+    # Il titolo e' gia' noto (ID TMDB): Stream4Me non deve chiederlo con le sue finestre.
+    item.infoLabels['tmdb_id'] = target.tmdb_id
+    if target.kind == 'movie':
+        item.contentType = 'movie'
+        item.contentTitle = item.contentTitle or target.title
+    else:
+        item.contentType = 'tvshow'
+        item.contentSerieName = item.contentSerieName or target.title
+    season = item.infoLabels.pop('season', None)   # con la stagione TMDB darebbe i dati della stagione
+    tmdb.set_infoLabels_item(item)
+    if season:
+        item.infoLabels['season'] = season
+    item.tmdb_stat = True
+    log('adding to library: %s %s tmdb=%s action=%s' % (item.channel, item.contentType, target.tmdb_id, item.action))
+    if target.kind == 'movie':
+        videolibrarytools.add_movie(item)
+    else:
+        videolibrarytools.add_tvshow(item, platformtools.channelImport(item.channel))
+    import libreria
+    libreria.watch()                    # la riga della Libreria si ricarica subito
+
+
 def root_menu():
     """Menu mostrato aprendo l'addon dalla lista dei programmi/video."""
     base = 'plugin://plugin.video.s4me.bridge/'
@@ -410,6 +467,21 @@ def main():
         xbmcaddon.Addon().openSettings()
     elif not PARAMS:
         root_menu()
+    elif mode == 'libreria' and PARAMS.get('tipo') in ('serie', 'film'):
+        import libreria
+        load_s4me()
+        try:
+            libreria.render(PARAMS['tipo'], HANDLE, shrink_item, log)
+        except Exception:
+            import traceback
+            log(traceback.format_exc())
+            xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+    elif mode == 'libreria_aiuto':
+        import libreria
+        libreria.show_help()
+    elif mode == 'aggiungi' and PARAMS.get('type') in ('movie', 'tv') and PARAMS.get('tmdb'):
+        load_s4me()
+        add_to_library()
     elif mode == 'lista' and PARAMS.get('item'):
         load_s4me()
         try:

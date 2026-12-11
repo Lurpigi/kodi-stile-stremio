@@ -24,7 +24,7 @@ Stream4Me non viene modificato: i suoi aggiornamenti continuano ad arrivare norm
 | [Arctic Zephyr - Reloaded](https://github.com/beatmasterRS/skin.arctic.zephyr.mod) | La skin a righe di poster | Repository ufficiale di Kodi |
 | [Skin Shortcuts](https://github.com/mikesilvo164/script.skinshortcuts) | Menu e righe della home | Repository ufficiale di Kodi |
 | [Trakt](https://github.com/trakt/script.trakt) | Registra cosa guardi su [trakt.tv](https://trakt.tv) | Repository ufficiale di Kodi |
-| **S4Me Ponte** (`plugin.video.s4me.bridge`, questa repo) | Collega TMDb Helper a Stream4Me, finestra delle fonti, righe leggere, **"Configura tutto"** | [Release](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo |
+| **S4Me Ponte** (`plugin.video.s4me.bridge`, questa repo) | Collega TMDb Helper a Stream4Me, finestra delle fonti, righe leggere, Libreria (videoteca di Stream4Me), **"Configura tutto"** | [Release](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo |
 
 ```
 Home (Arctic Zephyr - Reloaded)

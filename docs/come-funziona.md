@@ -86,6 +86,13 @@ Percorsi di TMDb Helper 6 usati nelle righe: `sync_ondeck` (Continua a guardare)
 
 Anime e serie si dividono per paese d'origine: le righe di Serie TV hanno `exclude_key=country&exclude_value=Japan / JP`, quelle di Anime `filter_key=country&filter_value=Japan / JP` (in `tools/genera_home.py`). Il genere non basta, perché "Animation" comprende anche I Simpson o Arcane, e TMDb Helper accetta un solo filtro e una sola esclusione per lista. Il paese vale "Japan" in Continua a guardare e "JP" in altre liste, per questo si filtra su entrambi (valori separati da ` / `, confronto "contiene" senza maiuscole).
 
+## Libreria (`libreria.py`)
+
+- **Voce di menu.** I file della home contengono sempre la voce `libreria`. "Configura tutto" la toglie se l'impostazione `show_library` è spenta. Quando le impostazioni cambiano, il servizio (`onSettingsChanged`) mette o toglie la voce nel `mainmenu.DATA.xml` e nelle proprietà attuali (prima di Cerca), cancella l'hash di Skin Shortcuts e lancia `ReloadSkin()`: il resto del menu non viene toccato.
+- **Righe.** `?mode=libreria&tipo=serie|film` chiama `list_tvshows` / `list_movies` della videoteca di Stream4Me (`specials/videolibrary.py`), toglie le voci di servizio (*Aggiorna videoteca*, *Configura*), riduce le immagini e lascia disegnare la lista a Stream4Me: apertura e menu contestuale sono quelli della videoteca. Niente cache: si legge dal disco.
+- **Aggiornare le righe.** Kodi ricarica una riga solo quando cambia il suo indirizzo, e solo se è visibile. L'indirizzo contiene `&v=$INFO[Window(Home).Property(s4me_ponte.libreria.v)]`; ogni 10 s il servizio calcola un'impronta delle cartelle di serie e film della videoteca e, se è cambiata, aggiorna la proprietà. Una riga vuota sarebbe nascosta e non si ricaricherebbe più: per questo, senza titoli, la riga mostra una casella di aiuto.
+- **Aggiungere.** Il menu contestuale (`contesto.py`, visibile solo con la Libreria attiva e su elementi di TMDb Helper) apre `?mode=aggiungi&type=movie|tv&tmdb=…`. La ricerca è quella della riproduzione con `whole_title=True`: per le serie si ferma al titolo, senza cercare l'episodio. Sull'elemento scelto il ponte imposta l'ID TMDB, completa i dati da TMDB e segna `tmdb_stat`, così Stream4Me non chiede di nuovo quale titolo sia; poi chiama `videolibrarytools.add_tvshow` / `add_movie` di Stream4Me, come fa la voce *Aggiungi alla videoteca*.
+
 ## Memoria (TV da 1 GB)
 
 - Al massimo 5 righe per voce di menu; con 6 righe piene Android chiudeva Kodi.
@@ -97,7 +104,7 @@ Anime e serie si dividono per paese d'origine: le righe di Serie TV hanno `exclu
 ## Siti e aggiornamenti
 
 - `siti.py`: i siti della ricerca sono l'impostazione per canale `include_in_global_search` di Stream4Me. La prima esecuzione di Configura tutto la imposta su StreamingCommunity, AnimeUnity e AnimeSaturn (`DEFAULT_SITES`) (`default_sites_done`, impostazione nascosta del ponte, evita di riscriverla le volte successive).
-- `service.py` + `aggiorna.py`: servizio che aspetta 90 s dopo l'avvio (per non rubare processore al caricamento delle righe), legge `releases/latest` dall'API di GitHub, scarica lo zip e il suo `.sha256`, verifica il checksum, controlla che lo zip contenga solo `plugin.video.s4me.bridge/…`, lo estrae accanto all'addon e scambia le cartelle (con ripristino in caso di errore), poi `UpdateLocalAddons`. Le funzioni di `aggiorna.py` senza "kodi" nel nome non usano Kodi e si provano sul PC.
+- `service.py` + `aggiorna.py`: il servizio resta attivo (per la Libreria) e 90 s dopo l'avvio (per non rubare processore al caricamento delle righe), legge `releases/latest` dall'API di GitHub, scarica lo zip e il suo `.sha256`, verifica il checksum, controlla che lo zip contenga solo `plugin.video.s4me.bridge/…`, lo estrae accanto all'addon e scambia le cartelle (con ripristino in caso di errore), poi `UpdateLocalAddons`. Le funzioni di `aggiorna.py` senza "kodi" nel nome non usano Kodi e si provano sul PC.
 
 ## Compatibilità con gli aggiornamenti di Stream4Me
 

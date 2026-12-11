@@ -24,6 +24,14 @@
 		<action>ActivateWindow(Videos,"plugin://plugin.video.s4me/?channel=animeunity&amp;action=mainlist",return)</action>
 	</shortcut>
 	<shortcut>
+		<defaultID>libreria</defaultID>
+		<label>Libreria</label>
+		<label2>Custom item</label2>
+		<icon>special://skin/extras/icons/bookmarks.png</icon>
+		<thumb />
+		<action>ActivateWindow(Videos,"plugin://plugin.video.s4me/?channel=videolibrary&amp;action=mainlist",return)</action>
+	</shortcut>
+	<shortcut>
 		<defaultID>cerca</defaultID>
 		<label>Cerca</label>
 		<label2>Custom item</label2>

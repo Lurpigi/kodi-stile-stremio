@@ -4,7 +4,7 @@
 
 ![Home](img/home-menu.png)
 
-- **Menu a sinistra**: Film, Serie TV, Anime, Cerca, Stream4Me, Impostazioni, Spegni.
+- **Menu a sinistra**: Film, Serie TV, Anime, Cerca, Stream4Me, Impostazioni, Spegni. Con la [Libreria](#libreria) attiva c'è anche Libreria, tra Anime e Cerca.
 - Con il menu selezionato, **→** entra nelle righe di copertine.
 - Nelle righe: **↑ / ↓** cambia riga, **← / →** scorre le copertine.
 - **← dalla prima copertina**, **↑ dalla prima riga** o **Indietro** riportano al menu. Non c'è il "giro" dalla prima all'ultima riga.
@@ -17,6 +17,7 @@
 | Film | Continua a guardare · Consigliati per te · Di tendenza · StreamingCommunity - Aggiunti di recente · I più visti della settimana |
 | Serie TV | Continua a guardare · Prossimi episodi · Consigliate per te · Di tendenza · StreamingCommunity - Aggiunti di recente |
 | Anime | Continua a guardare · Prossimi episodi · AnimeUnity - Ultimi episodi |
+| Libreria (se attiva) | Serie TV · Film |
 
 - **Continua a guardare**: film ed episodi lasciati a metà (Trakt).
 - **Prossimi episodi**: l'episodio successivo delle serie che stai guardando (Trakt).
@@ -24,6 +25,21 @@
 - **Consigliati per te**: calcolati da Trakt in base a cosa hai visto e votato. Con pochi titoli visti possono restare vuoti per un po'.
 - Le righe vuote non vengono mostrate: compaiono da sole quando hanno contenuto.
 - **Cerca**: ricerca di TMDb Helper (film, serie, persone). **Stream4Me**: il menu originale di Stream4Me.
+
+## Libreria
+
+Per chi usa la videoteca di Stream4Me ("Aggiungi alla videoteca"): la voce **Libreria** del menu la mostra a poster, con una riga per le serie e una per i film. È spenta di partenza; si accende in **Impostazioni del ponte › Home › Voce Libreria nel menu** e si spegne dallo stesso punto. La voce compare o sparisce dal menu dopo qualche secondo, senza rifare la home, e le altre modifiche al menu restano.
+
+![Libreria](img/libreria.png)
+
+- **Aggiungere un titolo**: su un film o una serie in Film, Serie TV, Anime o Cerca tieni premuto **OK** (o il tasto menu) e scegli **Aggiungi alla libreria di Stream4Me**. Su un episodio, ad esempio in Continua a guardare, si aggiunge la sua serie. Il ponte cerca il titolo sui siti, come per guardarlo, e mostra dove l'ha trovato: per gli anime ogni stagione o parte è una voce a sé, perché sui siti sono titoli separati. Scelto il sito, il salvataggio lo fa Stream4Me, con i suoi messaggi.
+
+  ![Aggiungi alla libreria](img/aggiungi-libreria.png)
+- **Guardare**: OK sul poster apre stagioni ed episodi della videoteca di Stream4Me; da lì la scelta del video è quella di Stream4Me.
+- **Togliere un titolo, segnarlo come visto, cercare nuovi episodi**: menu contestuale sul poster nella Libreria. Sono le voci della videoteca di Stream4Me.
+- La videoteca è una sola: quello che aggiungi da Stream4Me compare nella Libreria e viceversa. Le righe si aggiornano da sole entro una decina di secondi.
+- Senza film (o senza serie) la riga mostra una casella *Nessun film nella libreria* con le istruzioni.
+- La voce **Add to library** di TMDb Helper è un'altra cosa: aggiunge il titolo alla libreria di Kodi, non a quella di Stream4Me.
 
 ## Guardare un film o un episodio
 
@@ -89,6 +105,7 @@ Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM). Le fonti
 |---|---|---|
 | Ricerca | Siti in cui cercare | Sceglie i siti usati dalla finestra delle fonti. |
 | Ricerca | Ripristina i siti predefiniti | StreamingCommunity, AnimeUnity e AnimeSaturn. |
+| Home | Voce Libreria nel menu | Mette o toglie la [Libreria](#libreria) tra Anime e Cerca. Spenta di serie. |
 | Aggiornamenti | Controlla e installa gli aggiornamenti all'avvio di Kodi | Attivo di serie: un minuto e mezzo dopo l'avvio il ponte controlla le release su GitHub e installa la nuova versione (vedi sotto). |
 | Aggiornamenti | Controlla adesso | Lo stesso controllo, subito, con l'esito a schermo. |
 | Configurazione | Configura tutto, Collega Trakt | Le stesse voci del menu del ponte. |

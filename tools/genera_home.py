@@ -15,6 +15,7 @@ from urllib.parse import quote
 
 TMDBH = 'plugin://plugin.video.themoviedb.helper/?info='
 S4ME = 'plugin://plugin.video.s4me/'
+BRIDGE = 'plugin://plugin.video.s4me.bridge/'
 
 # Liste di Stream4Me (elementi del menu del canale, codificati da S4Me stesso).
 # Ricavate con Files.GetDirectory su ?channel=<canale>&action=mainlist.
@@ -38,6 +39,11 @@ def tmdbh(info):
 _GIAPPONE = quote('Japan / JP', safe='')
 SOLO_ANIME = '&filter_key=country&filter_value=' + _GIAPPONE
 SENZA_ANIME = '&exclude_key=country&exclude_value=' + _GIAPPONE
+
+
+# Kodi ricarica una riga solo quando cambia il suo indirizzo: il servizio del ponte cambia questa
+# proprieta' quando cambia la videoteca di Stream4Me (plugin.video.s4me.bridge/libreria.py).
+LIBRERIA_V = '&v=$INFO[Window(Home).Property(s4me_ponte.libreria.v)]'
 
 
 # (etichetta, labelID, azione, icona, [(nome widget, tipo, percorso), ...])
@@ -64,6 +70,13 @@ MENU = [
         ('Continua a guardare', 'episodes', tmdbh('sync_ondeck&tmdb_type=tv' + SOLO_ANIME)),
         ('Prossimi episodi', 'episodes', tmdbh('sync_nextepisodes&tmdb_type=tv' + SOLO_ANIME)),
         ('AnimeUnity - Ultimi episodi', 'episodes', S4ME_LISTS['animeunity_ultimi']),
+    ]),
+    # La voce Libreria e' nei file, ma "Configura tutto" la lascia solo se e' attiva nelle
+    # impostazioni del ponte, che la mettono e la tolgono (plugin.video.s4me.bridge/libreria.py).
+    ('Libreria', 'libreria', 'ActivateWindow(Videos,"%s?channel=videolibrary&action=mainlist",return)' % S4ME,
+     'bookmarks.png', [
+        ('Serie TV', 'tvshows', BRIDGE + '?mode=libreria&tipo=serie' + LIBRERIA_V),
+        ('Film', 'movies', BRIDGE + '?mode=libreria&tipo=film' + LIBRERIA_V),
     ]),
     ('Cerca', 'cerca', 'ActivateWindow(Videos,"%s",return)' % tmdbh('dir_multisearch'), 'video-addons.png', []),
     ('Stream4Me', 'plugin.video.s4me', 'ActivateWindow(Videos,"%s",return)' % S4ME, 'video-addons.png', []),

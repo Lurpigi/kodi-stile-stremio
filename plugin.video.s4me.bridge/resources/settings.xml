@@ -6,6 +6,9 @@
         <setting label="Ripristina i siti predefiniti (StreamingCommunity, AnimeUnity, AnimeSaturn)" type="action" option="close"
                  action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti)"/>
     </category>
+    <category label="Home">
+        <setting id="show_library" label="Voce Libreria nel menu (la videoteca di Stream4Me), tra Anime e Cerca" type="bool" default="false"/>
+    </category>
     <category label="Aggiornamenti">
         <setting id="auto_update" label="Controlla e installa gli aggiornamenti all'avvio di Kodi" type="bool" default="true"/>
         <setting label="Controlla adesso" type="action" option="close"

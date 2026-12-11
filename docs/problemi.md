@@ -22,6 +22,9 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 | Righe "Consigliati", "Prossimi episodi", "Continua a guardare" assenti | Trakt non collegato o account senza cronologia | **S4Me Ponte › Collega Trakt**; guarda qualche titolo fino alla fine. I consigliati richiedono un po' di cronologia o voti. |
 | Riga di StreamingCommunity/AnimeUnity vuota | Il sito ha cambiato indirizzo o menu | Aggiorna Stream4Me; se resta vuota, l'elemento in `tools/s4me_liste.json` va ricavato di nuovo ([sviluppo.md](sviluppo.md)). |
 | Nessun poster, solo titoli | TMDB lento o non raggiungibile | Riprova più tardi; controlla la connessione. |
+| Accesa la Libreria, notifica *Esegui prima "Configura tutto"* | La home non è quella del ponte | Rilancia Configura tutto: la voce resta, perché l'impostazione è accesa. |
+| Manca *Aggiungi alla libreria di Stream4Me* nel menu contestuale | Libreria spenta, oppure l'elemento è di Stream4Me (righe "Aggiunti di recente", "Ultimi episodi") | Accendi la Libreria. Sugli elementi di Stream4Me c'è già la sua voce *Aggiungi alla videoteca*. |
+| Aggiungendo una serie, Stream4Me chiede quale numerazione usare | Stream4Me non riconosce stagione ed episodio nei titoli del sito | Scegli *Original* (le stagioni di TMDB). È la stessa domanda che fa dal suo menu. |
 
 ## Uscita e avvio
 
