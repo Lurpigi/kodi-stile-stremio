@@ -3,7 +3,7 @@
     <category label="Ricerca">
         <setting label="Siti in cui cercare" type="action" option="close"
                  action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=siti)"/>
-        <setting label="Ripristina i siti predefiniti (StreamingCommunity, AnimeUnity)" type="action" option="close"
+        <setting label="Ripristina i siti predefiniti (StreamingCommunity, AnimeUnity, AnimeSaturn)" type="action" option="close"
                  action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti)"/>
     </category>
     <category label="Aggiornamenti">

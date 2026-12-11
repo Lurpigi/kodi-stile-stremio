@@ -39,9 +39,10 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 | Fonte "… · scegli l'episodio" | Il sito non numera gli episodi in modo affidabile | Scegli dall'elenco: l'episodio cercato è già evidenziato. |
 | Episodio sbagliato su un sito | Numerazione insolita del sito | Segnala titolo, stagione, episodio e sito con le righe `[s4me.bridge]` del log. Nel frattempo scegli un'altra fonte. |
 | Ricerca lenta | Molti siti attivi, o serie con moltissimi episodi | **S4Me Ponte › Siti in cui cercare**: lascia solo i siti che usi. Le fonti compaiono comunque appena pronte. |
-| Un anime non si trova (0 fonti) | Con i soli siti predefiniti manca il sito che lo ha | Aggiungi AnimeSaturn o AnimeWorld in **Siti in cui cercare**, oppure **Cerca a mano in Stream4Me**. |
+| Un anime non si trova (0 fonti) | Nessuno dei siti scelti lo ha, o lo divide in stagioni diverse da TMDB | Aggiungi AnimeWorld in **Siti in cui cercare**, oppure **Cerca a mano in Stream4Me**. |
 | Notifica *Errore: vedi kodi.log* | Errore nel ponte o in un sito | Cerca `Traceback` vicino alle righe `[s4me.bridge]`. |
 | Dopo la scelta della fonte non succede nulla | Il sito non risponde o non ha server validi | Torna indietro e scegli un'altra fonte. |
+| *Unexpected error on server mixdrop: The file does not exist or has been deleted* | Il video è stato rimosso dall'hosting (capita spesso con CB01, soprattutto per le serie) | Riapri il titolo e scegli un'altra fonte; se succede sempre con lo stesso sito, toglilo da **Siti in cui cercare**. |
 
 ## Trakt
 

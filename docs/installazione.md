@@ -114,7 +114,7 @@ Esci da Kodi (**Spegni › Esci**) e riaprilo: `advancedsettings.xml` viene lett
 ## 11. Impostazioni consigliate di Stream4Me
 
 In **Stream4Me › Impostazioni**:
-- I siti in cui cercare li ha già impostati Configura tutto (StreamingCommunity e AnimeUnity); si cambiano da **S4Me Ponte › Siti in cui cercare**. Vedi [uso.md](uso.md#rendere-la-ricerca-più-veloce).
+- I siti in cui cercare li ha già impostati Configura tutto (StreamingCommunity, AnimeUnity e AnimeSaturn); si cambiano da **S4Me Ponte › Siti in cui cercare**. Vedi [uso.md](uso.md#rendere-la-ricerca-più-veloce).
 - Se TMDB è lento, non disattivare *Cerca informazioni su TMDB*: alcune righe di Stream4Me ne hanno bisogno.
 
 ## 12. Prova

@@ -51,23 +51,32 @@ Casi particolari:
 
 ## Rendere la ricerca più veloce
 
-Il ponte cerca solo sui siti scelti. Di partenza sono **StreamingCommunity** (film e serie) e **AnimeUnity** (anime): "Configura tutto" li imposta la prima volta.
+Il ponte cerca solo sui siti scelti. Di partenza sono **StreamingCommunity** per film e serie, **AnimeUnity** e **AnimeSaturn** per gli anime: "Configura tutto" li imposta la prima volta.
 
 ![Siti in cui cercare](img/siti.png)
 
-Per cambiarli: **S4Me Ponte › Siti in cui cercare** (oppure **Impostazioni del ponte › Ricerca**), spunta i siti e premi **OK**. **Ripristina i siti predefiniti** torna a StreamingCommunity e AnimeUnity. È la stessa impostazione di *Stream4Me › Impostazioni › Ricerca › Canali inclusi nella ricerca*: cambiarla in un posto la cambia anche nell'altro.
+Per cambiarli: **S4Me Ponte › Siti in cui cercare** (oppure **Impostazioni del ponte › Ricerca**), spunta i siti e premi **OK**. **Ripristina i siti predefiniti** torna a questi tre. È la stessa impostazione di *Stream4Me › Impostazioni › Ricerca › Canali inclusi nella ricerca*: cambiarla in un posto la cambia anche nell'altro.
 
-Meno siti = ricerca più veloce. Sulla TV di prova JoJo S06E02 passa da 19 s su 6 siti a 7 s su 2; Inception da 8 s a 5 s. Se un anime non si trova, aggiungi AnimeSaturn o AnimeWorld, che spesso hanno episodi divisi in modo diverso.
+Meno siti = ricerca più veloce: con i sei siti attivi in origine JoJo S06E02 richiedeva 19 s. Per gli anime due siti si completano a vicenda: AnimeSaturn trova JoJo S06E02 come "Ep. 2 di Steel Ball Run" in 4,5 s, AnimeUnity lo ha come "Ep. 1 di Steel Ball Run 2nd - 3rd Stage". Se un anime non si trova ancora, aggiungi AnimeWorld.
 
-Tempi con 6 siti attivi, misurati sulla TV di prova (1 GB di RAM):
+Per film e serie non c'è un secondo sito allo stesso livello di StreamingCommunity (prove di dicembre 2026):
+
+| Sito | Trova i titoli | Si riproducono |
+|---|---|---|
+| CB01 | Sì, spesso prima di StreamingCommunity | Film recenti sì (Dune - Parte due, Oppenheimer); Inception e 3 episodi su 3 (Stranger Things, The Bear, Squid Game) no: il video su Mixdrop è stato rimosso |
+| HD4ME | Solo film, non i recenti (niente Oppenheimer, Dune - Parte due, Inside Out 2) | — |
+
+Si possono comunque aggiungere da **Siti in cui cercare**: un link rimosso dà l'errore *The file does not exist or has been deleted* e si riprova con un'altra fonte.
+
+Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM). Le fonti compaiono man mano: si può scegliere già dalla prima.
 
 | Titolo | Prima fonte | Tutte le fonti |
 |---|---|---|
-| Inception (film) | 2 s | 6–8 s |
-| JoJo S06E01 (anime) | 6 s | 14 s |
-| Frieren S01E05 | — | 9 s |
-| Breaking Bad S02E05 | 10 s | 31 s |
-| One Piece S01E10 (oltre 1000 episodi) | 18 s | 90 s |
+| Inception, Dune - Parte due (film) | 1,5–3,5 s | 1,5–3,5 s |
+| Stranger Things S04E01, Breaking Bad S02E05 | 20 s | 20 s |
+| JoJo S06E02 (anime) | 4,5 s (AnimeSaturn) | 9 s |
+| Frieren S01E05 | 4 s | 6 s |
+| One Piece S01E10 (oltre 1000 episodi) | 15 s | 45 s |
 
 ## Impostazioni del ponte
 
@@ -78,7 +87,7 @@ Tempi con 6 siti attivi, misurati sulla TV di prova (1 GB di RAM):
 | Sezione | Voce | Cosa fa |
 |---|---|---|
 | Ricerca | Siti in cui cercare | Sceglie i siti usati dalla finestra delle fonti. |
-| Ricerca | Ripristina i siti predefiniti | StreamingCommunity e AnimeUnity. |
+| Ricerca | Ripristina i siti predefiniti | StreamingCommunity, AnimeUnity e AnimeSaturn. |
 | Aggiornamenti | Controlla e installa gli aggiornamenti all'avvio di Kodi | Attivo di serie: un minuto e mezzo dopo l'avvio il ponte controlla le release su GitHub e installa la nuova versione (vedi sotto). |
 | Aggiornamenti | Controlla adesso | Lo stesso controllo, subito, con l'esito a schermo. |
 | Configurazione | Configura tutto, Collega Trakt | Le stesse voci del menu del ponte. |

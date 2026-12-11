@@ -8,7 +8,7 @@ URL accettati:
   plugin://plugin.video.s4me.bridge/?mode=setup    "Configura tutto" (vedi setup.py)
   plugin://plugin.video.s4me.bridge/?mode=trakt    collega Trakt
   plugin://plugin.video.s4me.bridge/?mode=siti     siti usati dalla ricerca (siti.py)
-  plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti   torna a StreamingCommunity e AnimeUnity
+  plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti   torna ai siti predefiniti (siti.DEFAULT_SITES)
   plugin://plugin.video.s4me.bridge/?mode=aggiorna  controlla gli aggiornamenti (aggiorna.py)
   plugin://plugin.video.s4me.bridge/?mode=impostazioni
   plugin://plugin.video.s4me.bridge/               menu dell'addon
@@ -402,7 +402,7 @@ def main():
             siti.choose(log, notify)
         else:
             siti.apply_defaults(log, only_first_time=False)
-            notify('Ricerca su StreamingCommunity e AnimeUnity')
+            notify('Ricerca su ' + siti.DEFAULT_NAMES)
     elif mode == 'aggiorna':
         import aggiorna
         aggiorna.run_kodi(interactive=True)

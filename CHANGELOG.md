@@ -1,5 +1,11 @@
 # Novità
 
+## S4Me Ponte 0.5.1
+
+- **AnimeSaturn tra i siti predefiniti**, insieme a StreamingCommunity e AnimeUnity. Divide le stagioni in modo diverso da AnimeUnity e trova episodi che l'altro non ha (JoJo S06E02 in 4,5 s).
+- Per film e serie resta il solo StreamingCommunity: CB01 trova gli stessi titoli, ma i suoi link Mixdrop erano rimossi per 3 episodi su 3 e 1 film su 3; HD4ME non ha i film recenti. Dettagli in [uso.md](docs/uso.md#rendere-la-ricerca-più-veloce).
+- Chi ha già usato Configura tutto mantiene la sua scelta: per i nuovi predefiniti, **Impostazioni del ponte › Ripristina i siti predefiniti**.
+
 ## S4Me Ponte 0.5.0
 
 - **Uscita da Kodi senza blocchi**: dopo una ricerca il ponte restava in memoria (database di Stream4Me mai chiuso) fino all'uscita, quando Kodi doveva ucciderlo. Ora si chiude da solo; Kodi esce in circa 6 s.

@@ -7,7 +7,11 @@ qui senza i passaggi intermedi e senza i siti torrent. Richiede main.load_s4me()
 import xbmcaddon
 import xbmcgui
 
-DEFAULT_SITES = ('streamingcommunity', 'animeunity')
+# Film e serie: solo StreamingCommunity. CB01 trova gli stessi titoli, ma a dicembre 2026 i suoi link
+# Mixdrop erano rimossi per 3 episodi su 3 e 1 film su 3; HD4ME non ha i film recenti.
+# Anime: AnimeUnity e AnimeSaturn (divide le stagioni in modo diverso, trova episodi che AnimeUnity non ha).
+DEFAULT_SITES = ('streamingcommunity', 'animeunity', 'animesaturn')
+DEFAULT_NAMES = 'StreamingCommunity, AnimeUnity e AnimeSaturn'
 _DONE = 'default_sites_done'      # impostazione nascosta: predefiniti gia' applicati una volta
 
 
@@ -55,7 +59,7 @@ def choose(log, notify):
 
 
 def apply_defaults(log, only_first_time=True):
-    """Imposta StreamingCommunity e AnimeUnity. Con only_first_time non tocca una scelta gia' fatta."""
+    """Imposta i siti predefiniti. Con only_first_time non tocca una scelta gia' fatta."""
     addon = xbmcaddon.Addon()
     if only_first_time and addon.getSettingBool(_DONE):
         return False

@@ -94,7 +94,7 @@ Percorsi di TMDb Helper 6 usati nelle righe: `sync_ondeck` (Continua a guardare)
 
 ## Siti e aggiornamenti
 
-- `siti.py`: i siti della ricerca sono l'impostazione per canale `include_in_global_search` di Stream4Me. La prima esecuzione di Configura tutto la imposta su StreamingCommunity e AnimeUnity (`default_sites_done`, impostazione nascosta del ponte, evita di riscriverla le volte successive).
+- `siti.py`: i siti della ricerca sono l'impostazione per canale `include_in_global_search` di Stream4Me. La prima esecuzione di Configura tutto la imposta su StreamingCommunity, AnimeUnity e AnimeSaturn (`DEFAULT_SITES`) (`default_sites_done`, impostazione nascosta del ponte, evita di riscriverla le volte successive).
 - `service.py` + `aggiorna.py`: servizio che aspetta 90 s dopo l'avvio (per non rubare processore al caricamento delle righe), legge `releases/latest` dall'API di GitHub, scarica lo zip e il suo `.sha256`, verifica il checksum, controlla che lo zip contenga solo `plugin.video.s4me.bridge/…`, lo estrae accanto all'addon e scambia le cartelle (con ripristino in caso di errore), poi `UpdateLocalAddons`. Le funzioni di `aggiorna.py` senza "kodi" nel nome non usano Kodi e si provano sul PC.
 
 ## Compatibilità con gli aggiornamenti di Stream4Me

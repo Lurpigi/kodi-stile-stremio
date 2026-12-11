@@ -9,7 +9,7 @@ Passi, tutti ripetibili:
   4. scrive la home (menu e widget) per Skin Shortcuts;
   5. attiva la skin con il menu verticale a sinistra;
   6. scrive advancedsettings.xml (immagini in cache piu' leggere), se non esiste;
-  7. la prima volta limita la ricerca a StreamingCommunity e AnimeUnity (siti.py);
+  7. la prima volta limita la ricerca ai siti predefiniti (siti.py);
   8. propone l'autorizzazione di Trakt.
 Richiede main.load_s4me() (per i siti).
 """
@@ -205,7 +205,7 @@ def run():
     notes = []
     import siti
     if siti.apply_defaults(log):
-        notes.append('Ricerca su StreamingCommunity e AnimeUnity (si cambia in Impostazioni del ponte).')
+        notes.append('Ricerca su %s (si cambia in Impostazioni del ponte).' % siti.DEFAULT_NAMES)
     copy('s4me.json', PROFILE + 'addon_data/%s/players/' % TMDBH)
     set_tmdbh_settings()
     write_home()
