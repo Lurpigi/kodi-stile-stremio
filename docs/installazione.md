@@ -64,7 +64,7 @@ Da questo repository arriva **TMDb Helper 6**. Quello nel repository ufficiale d
 
 ## 7. Scarica e installa S4Me Ponte
 
-1. Dalla pagina [Releases](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo scarica `plugin.video.s4me.bridge-<versione>.zip` (dal telefono o dal PC, con l'account che ha accesso alla repo).
+1. Dalla pagina [Releases](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo scarica `plugin.video.s4me.bridge-<versione>.zip` (dal telefono o dal PC).
 2. Portalo sulla TV in uno di questi modi:
    - **chiavetta USB**: copia lo zip, inserisci la chiavetta nella TV;
    - **app per inviare file alla TV** (es. *Send Files to TV*): lo zip finisce in *Download*;
@@ -73,7 +73,7 @@ Da questo repository arriva **TMDb Helper 6**. Quello nel repository ufficiale d
 
 Kodi conferma con la notifica *S4Me Ponte – Add-on installato*. Se dice che manca una dipendenza, Stream4Me (passo 5) non è installato.
 
-> Se un giorno la repo diventa pubblica, si potrà aggiungere come sorgente in Kodi e saltare il passaggio della chiavetta.
+Le versioni successive arrivano da sole (vedi [uso.md](uso.md#aggiornamenti-automatici)): lo zip si porta sulla TV solo la prima volta.
 
 ## 8. "Configura tutto"
 
@@ -129,7 +129,7 @@ Se qualcosa non va: [problemi.md](problemi.md).
 
 ## Da Kodi già configurato (aggiornamento del ponte)
 
-Dalla 0.5.0 il ponte si aggiorna da solo all'avvio di Kodi, se la repo è pubblica (vedi [uso.md](uso.md#aggiornamenti-automatici)). Altrimenti:
+Dalla 0.5.0 il ponte si aggiorna da solo all'avvio di Kodi (vedi [uso.md](uso.md#aggiornamenti-automatici)). Per aggiornare a mano:
 
 1. Scarica il nuovo zip dalle release e installalo da **Installa da file zip** (sovrascrive il vecchio).
 2. Se la release dice che la home è cambiata, rilancia **S4Me Ponte › Configura tutto**.

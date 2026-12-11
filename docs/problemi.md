@@ -57,6 +57,6 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 | Messaggio | Da dove viene |
 |---|---|
 | `can only concatenate str (not "NoneType")` in `plugin.video.s4me/service.py`, `move_videolibrary` | Servizio di Stream4Me: va in errore quando cambia un'impostazione e la libreria di Stream4Me non è configurata. Fino alla 0.4.0 compariva a ogni ricerca del ponte; dalla 0.5.0 il ponte non cambia più impostazioni durante la ricerca. Non blocca nulla. |
-| `update check failed: HTTP Error 404` | Controllo aggiornamenti con la repo privata: normale finché non è pubblica. |
+| `update check failed: …` | Il controllo aggiornamenti non ha raggiunto GitHub (rete assente o GitHub non disponibile). Riprova all'avvio successivo. |
 | `get_ua_list` con `Traceback` all'avvio | Servizio di Stream4Me (aggiornamento degli user agent). Non blocca nulla. |
 | `GetDirectory - Error getting plugin://plugin.video.themoviedb.helper/?info=trakt_recommendations…` | Riga personale vuota (Trakt senza dati): la skin la nasconde. |

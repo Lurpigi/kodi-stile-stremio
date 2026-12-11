@@ -95,6 +95,10 @@ Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM). Le fonti
 
 ### Aggiornamenti automatici
 
-Il ponte legge l'ultima release di [questa repo](https://github.com/Lurpigi/kodi-stile-stremio/releases). Se è più nuova di quella installata scarica lo zip, controlla che il suo SHA-256 sia quello pubblicato nella release e lo installa al posto della versione attuale; poi compare la notifica *Aggiornato alla versione …*. Le modifiche valgono dalla ricerca successiva, senza riavviare.
+Circa un minuto e mezzo dopo l'avvio di Kodi (per non rallentare il caricamento della home) il ponte legge l'ultima release di [questa repo](https://github.com/Lurpigi/kodi-stile-stremio/releases). Se è più nuova di quella installata scarica lo zip, controlla che il suo SHA-256 sia quello pubblicato nella release e lo installa al posto della versione attuale; poi compare la notifica *Aggiornato alla versione …*. Le modifiche valgono dalla ricerca successiva, senza riavviare.
 
-Finché la repo è privata il controllo non può leggere le release e risponde *la repository … non è pubblica o non ha release*: in quel caso aggiorna a mano come spiegato in [installazione.md](installazione.md#da-kodi-già-configurato-aggiornamento-del-ponte).
+Se la release cambia la home, la nuova home arriva solo rilanciando **Configura tutto**: lo dice la nota della versione.
+
+Per controllare subito: **Impostazioni del ponte › Aggiornamenti › Controlla adesso**. Se GitHub non risponde (rete assente) il controllo riprova all'avvio successivo; si può sempre aggiornare a mano come spiegato in [installazione.md](installazione.md#da-kodi-già-configurato-aggiornamento-del-ponte).
+
+Provato sulla TV l'11 dicembre 2026: da 0.5.1 a 0.5.2 da solo, 90 s dopo l'avvio, con i file installati identici allo zip della release.

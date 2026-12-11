@@ -4,6 +4,7 @@
 
 - **Anime separati dalle serie**: Continua a guardare e Prossimi episodi delle serie giapponesi stanno ora nel menu Anime, quelli di tutte le altre serie in Serie TV. Si divide per paese d'origine e non per genere, così l'animazione occidentale (I Simpson, Arcane) resta in Serie TV.
 - La home cambia solo riaprendo **Configura tutto** (la home precedente resta in copia `.bak`).
+- La repo è pubblica: gli aggiornamenti automatici funzionano. Provato sulla TV: da 0.5.1 a 0.5.2 da solo all'avvio di Kodi.
 
 ## S4Me Ponte 0.5.1
 
