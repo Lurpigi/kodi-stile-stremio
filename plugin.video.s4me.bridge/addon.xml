@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.s4me.bridge" name="S4Me Ponte" version="0.5.1" provider-name="Lurpigi">
+<addon id="plugin.video.s4me.bridge" name="S4Me Ponte" version="0.5.2" provider-name="Lurpigi">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="plugin.video.s4me"/>
@@ -18,6 +18,6 @@
         <assets>
             <icon>icon.png</icon>
         </assets>
-        <news>0.5.1: AnimeSaturn tra i siti predefiniti. 0.5.0: uscita da Kodi senza blocchi, righe di Stream4Me in cache, impostazioni del ponte (siti preferiti), aggiornamenti automatici da GitHub, anime divisi in "2nd Stage". 0.4.0: "Configura tutto" per installazioni pulite, menu dell'addon, stagione ed episodio passati a Kodi (Trakt registra anche gli anime). 0.3.0: ricerca parallela e progressiva.</news>
+        <news>0.5.2: Continua a guardare e Prossimi episodi degli anime nel menu Anime. 0.5.1: AnimeSaturn tra i siti predefiniti. 0.5.0: uscita da Kodi senza blocchi, righe di Stream4Me in cache, impostazioni del ponte (siti preferiti), aggiornamenti automatici da GitHub, anime divisi in "2nd Stage". 0.4.0: "Configura tutto" per installazioni pulite, menu dell'addon, stagione ed episodio passati a Kodi (Trakt registra anche gli anime). 0.3.0: ricerca parallela e progressiva.</news>
     </extension>
 </addon>

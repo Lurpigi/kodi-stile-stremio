@@ -16,10 +16,11 @@
 |---|---|
 | Film | Continua a guardare · Consigliati per te · Di tendenza · StreamingCommunity - Aggiunti di recente · I più visti della settimana |
 | Serie TV | Continua a guardare · Prossimi episodi · Consigliate per te · Di tendenza · StreamingCommunity - Aggiunti di recente |
-| Anime | AnimeUnity - Ultimi episodi |
+| Anime | Continua a guardare · Prossimi episodi · AnimeUnity - Ultimi episodi |
 
 - **Continua a guardare**: film ed episodi lasciati a metà (Trakt).
 - **Prossimi episodi**: l'episodio successivo delle serie che stai guardando (Trakt).
+- **Anime o Serie TV**: le serie giapponesi vanno in Anime, tutte le altre in Serie TV, così ogni serie compare in una riga sola. L'animazione occidentale (I Simpson, Arcane) resta in Serie TV; le poche serie giapponesi dal vivo finiscono in Anime. I film anime restano in Film.
 - **Consigliati per te**: calcolati da Trakt in base a cosa hai visto e votato. Con pochi titoli visti possono restare vuoti per un po'.
 - Le righe vuote non vengono mostrate: compaiono da sole quando hanno contenuto.
 - **Cerca**: ricerca di TMDb Helper (film, serie, persone). **Stream4Me**: il menu originale di Stream4Me.

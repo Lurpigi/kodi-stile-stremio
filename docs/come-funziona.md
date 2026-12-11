@@ -84,6 +84,8 @@ Opzioni della skin impostate da "Configura tutto" (`setup.py`):
 
 Percorsi di TMDb Helper 6 usati nelle righe: `sync_ondeck` (Continua a guardare), `sync_nextepisodes`, `trakt_recommendations`, `trakt_trending`, `trakt_mostviewers`. I vecchi `trakt_watchlist` e `trakt_nextepisodes` non esistono più.
 
+Anime e serie si dividono per paese d'origine: le righe di Serie TV hanno `exclude_key=country&exclude_value=Japan / JP`, quelle di Anime `filter_key=country&filter_value=Japan / JP` (in `tools/genera_home.py`). Il genere non basta, perché "Animation" comprende anche I Simpson o Arcane, e TMDb Helper accetta un solo filtro e una sola esclusione per lista. Il paese vale "Japan" in Continua a guardare e "JP" in altre liste, per questo si filtra su entrambi (valori separati da ` / `, confronto "contiene" senza maiuscole).
+
 ## Memoria (TV da 1 GB)
 
 - Al massimo 5 righe per voce di menu; con 6 righe piene Android chiudeva Kodi.

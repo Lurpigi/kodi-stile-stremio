@@ -30,6 +30,16 @@ def tmdbh(info):
     return TMDBH + info
 
 
+# Anime = serie giapponesi. Il genere "Animation" non basta: comprende anche I Simpson o Arcane.
+# TMDb Helper accetta un solo filtro e una sola esclusione per lista, quindi si divide per paese:
+# la riga Anime tiene le serie giapponesi, la riga Serie TV le esclude, e ogni serie finisce in una
+# sola delle due. Il paese e' "Japan" in Continua a guardare e "JP" in altre liste: si filtra su
+# entrambi (TMDb Helper separa i valori con " / ", e confronta con "contiene", senza maiuscole).
+_GIAPPONE = quote('Japan / JP', safe='')
+SOLO_ANIME = '&filter_key=country&filter_value=' + _GIAPPONE
+SENZA_ANIME = '&exclude_key=country&exclude_value=' + _GIAPPONE
+
+
 # (etichetta, labelID, azione, icona, [(nome widget, tipo, percorso), ...])
 MENU = [
     ('Film', 'film', 'ActivateWindow(Videos,"%s",return)' % tmdbh('dir_movie'), 'film.png', [
@@ -44,13 +54,15 @@ MENU = [
         ('I più visti della settimana', 'movies', tmdbh('trakt_mostviewers&tmdb_type=movie')),
     ]),
     ('Serie TV', 'serietv', 'ActivateWindow(Videos,"%s",return)' % tmdbh('dir_tv'), 'tv.png', [
-        ('Continua a guardare', 'episodes', tmdbh('sync_ondeck&tmdb_type=tv')),
-        ('Prossimi episodi', 'episodes', tmdbh('sync_nextepisodes&tmdb_type=tv')),
+        ('Continua a guardare', 'episodes', tmdbh('sync_ondeck&tmdb_type=tv' + SENZA_ANIME)),
+        ('Prossimi episodi', 'episodes', tmdbh('sync_nextepisodes&tmdb_type=tv' + SENZA_ANIME)),
         ('Consigliate per te', 'tvshows', tmdbh('trakt_recommendations&tmdb_type=tv')),
         ('Di tendenza', 'tvshows', tmdbh('trakt_trending&tmdb_type=tv')),
         ('StreamingCommunity - Aggiunti di recente', 'tvshows', S4ME_LISTS['sc_serie_recenti']),
     ]),
     ('Anime', 'anime', 'ActivateWindow(Videos,"%s?channel=animeunity&action=mainlist",return)' % S4ME, 'tv.png', [
+        ('Continua a guardare', 'episodes', tmdbh('sync_ondeck&tmdb_type=tv' + SOLO_ANIME)),
+        ('Prossimi episodi', 'episodes', tmdbh('sync_nextepisodes&tmdb_type=tv' + SOLO_ANIME)),
         ('AnimeUnity - Ultimi episodi', 'episodes', S4ME_LISTS['animeunity_ultimi']),
     ]),
     ('Cerca', 'cerca', 'ActivateWindow(Videos,"%s",return)' % tmdbh('dir_multisearch'), 'video-addons.png', []),
@@ -94,7 +106,7 @@ def build(out_dir):
 
     ET.indent(root, '\t')
     ET.ElementTree(root).write(os.path.join(out_dir, 'mainmenu.DATA.xml'), encoding='utf-8')
-    with open(os.path.join(out_dir, 'skin.arctic.zephyr.mod.properties'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'skin.arctic.zephyr.mod.properties'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(props, f, indent=4, ensure_ascii=False)
     print('ok: %d voci di menu, %d proprieta' % (len(MENU) + len(FIXED), len(props)))
 

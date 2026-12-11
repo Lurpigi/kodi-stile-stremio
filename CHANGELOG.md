@@ -1,5 +1,10 @@
 # Novità
 
+## S4Me Ponte 0.5.2
+
+- **Anime separati dalle serie**: Continua a guardare e Prossimi episodi delle serie giapponesi stanno ora nel menu Anime, quelli di tutte le altre serie in Serie TV. Si divide per paese d'origine e non per genere, così l'animazione occidentale (I Simpson, Arcane) resta in Serie TV.
+- La home cambia solo riaprendo **Configura tutto** (la home precedente resta in copia `.bak`).
+
 ## S4Me Ponte 0.5.1
 
 - **AnimeSaturn tra i siti predefiniti**, insieme a StreamingCommunity e AnimeUnity. Divide le stagioni in modo diverso da AnimeUnity e trova episodi che l'altro non ha (JoJo S06E02 in 4,5 s).
