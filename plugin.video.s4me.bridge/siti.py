@@ -2,7 +2,7 @@
 """Siti di Stream4Me usati dalla ricerca del ponte.
 
 E' la stessa impostazione di S4Me ("Canali inclusi nella ricerca", salvata per canale),
-qui senza i passaggi intermedi e senza i siti torrent. Richiede main.load_s4me().
+qui senza i passaggi intermedi e senza i siti torrent. Richiede comune.load_s4me().
 """
 import xbmcaddon
 import xbmcgui

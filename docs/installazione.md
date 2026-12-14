@@ -119,9 +119,9 @@ In **Stream4Me › Impostazioni**:
 
 ## 12. Prova
 
-1. **Film** → prima riga → un poster → **Riproduci**: si apre la finestra delle fonti, che si riempie nel giro di qualche secondo.
-2. Scegli una fonte → Stream4Me mostra i server (*"Choose an option"*) → scegli → parte il video.
-3. **Serie TV** → apri una serie → stagione → episodio → **Riproduci**: le fonti sono già sull'episodio scelto.
+1. **Film** → prima riga → **OK** su un poster: si apre la finestra delle fonti, che si riempie nel giro di qualche secondo. Se la fonte è una sola il video parte da solo.
+2. Altrimenti scegli una fonte: parte il video.
+3. **Serie TV** → **OK** su una serie: si apre la scheda con stagioni ed episodi → **OK** su un episodio.
 
 Se qualcosa non va: [problemi.md](problemi.md).
 

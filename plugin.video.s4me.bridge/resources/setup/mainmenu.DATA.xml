@@ -37,7 +37,7 @@
 		<label2>Custom item</label2>
 		<icon>special://skin/extras/icons/video-addons.png</icon>
 		<thumb />
-		<action>ActivateWindow(Videos,"plugin://plugin.video.themoviedb.helper/?info=dir_multisearch",return)</action>
+		<action>RunPlugin(plugin://plugin.video.s4me.bridge/?mode=cerca)</action>
 	</shortcut>
 	<shortcut>
 		<defaultID>plugin.video.s4me</defaultID>

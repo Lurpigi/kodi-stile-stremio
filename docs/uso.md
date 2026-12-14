@@ -8,7 +8,8 @@
 - Con il menu selezionato, **→** entra nelle righe di copertine.
 - Nelle righe: **↑ / ↓** cambia riga, **← / →** scorre le copertine.
 - **← dalla prima copertina**, **↑ dalla prima riga** o **Indietro** riportano al menu. Non c'è il "giro" dalla prima all'ultima riga.
-- **OK** su un poster apre la scheda (TMDb Helper) o, per le righe di Stream4Me, direttamente la scelta del server.
+- **OK** su un film o un episodio lo fa partire (vedi [Guardare](#guardare-un-film-o-un-episodio)); su una serie apre la sua [scheda](#la-scheda-della-serie). Nelle righe dei siti (*Aggiunti di recente*, *Ultimi episodi*) il titolo si apre da quel sito, senza cercarlo.
+- Le righe mostrano subito l'ultima copia e si aggiornano poco dopo, una alla volta: quelle di Trakt se hanno più di 20 minuti e dopo ogni video, le altre ogni 3 ore.
 
 ### Le righe
 
@@ -24,7 +25,18 @@
 - **Anime o Serie TV**: le serie giapponesi vanno in Anime, tutte le altre in Serie TV, così ogni serie compare in una riga sola. L'animazione occidentale (I Simpson, Arcane) resta in Serie TV; le poche serie giapponesi dal vivo finiscono in Anime. I film anime restano in Film.
 - **Consigliati per te**: calcolati da Trakt in base a cosa hai visto e votato. Con pochi titoli visti possono restare vuoti per un po'.
 - Le righe vuote non vengono mostrate: compaiono da sole quando hanno contenuto.
-- **Cerca**: ricerca di TMDb Helper (film, serie, persone). **Stream4Me**: il menu originale di Stream4Me.
+- **Cerca**: vedi [sotto](#cerca). **Stream4Me**: il menu originale di Stream4Me.
+
+## Cerca
+
+![Cerca](img/cerca.png)
+
+- A sinistra la tastiera, a destra i poster di film e serie insieme. I risultati cambiano a ogni lettera, dalla seconda in poi: di solito ne bastano tre o quattro.
+- **→** dall'ultima colonna della tastiera passa ai poster, **←** dalla prima colonna dei poster torna alla tastiera.
+- **OK** su un film lo fa partire, su una serie apre la sua scheda. Tornando indietro ritrovi la ricerca com'era.
+- **Tastiera di Kodi e voce** apre la tastiera normale, con le lettere accentate e, se la TV la prevede, la dettatura.
+- **Aperti di recente**: con il campo vuoto ci sono gli ultimi 60 film e serie aperti, dal più recente. **OK** tenuto premuto su un titolo › **Togli dai titoli recenti**; per cancellarli tutti c'è **Cancella i titoli recenti** sotto la tastiera. Riguarda solo questo elenco: Trakt e la fonte ricordata non cambiano. Per non tenerlo affatto: **Impostazioni del ponte › Ricerca**.
+- **OK** tenuto premuto offre anche **Scegli un'altra fonte** (film) e, con la [Libreria](#libreria) attiva, **Aggiungi alla libreria di Stream4Me**.
 
 ## Libreria
 
@@ -41,30 +53,46 @@ Per chi usa la videoteca di Stream4Me ("Aggiungi alla videoteca"): la voce **Lib
 - Senza film (o senza serie) la riga mostra una casella *Nessun film nella libreria* con le istruzioni.
 - La voce **Add to library** di TMDb Helper è un'altra cosa: aggiunge il titolo alla libreria di Kodi, non a quella di Stream4Me.
 
+## La scheda della serie
+
+![Scheda della serie](img/scheda-serie.png)
+
+- In alto le stagioni (**← / →**), sotto gli episodi (**↑ / ↓**). Si apre sull'episodio da vedere: quello dopo l'ultimo che hai guardato, o il primo non visto su Trakt.
+- **OK** su un episodio lo fa partire. Mentre scegli, il ponte cerca già la serie sui siti.
+- Alla fine del video torni alla scheda. Se l'hai visto quasi tutto (85%) sei sull'episodio successivo: basta un altro **OK**.
+- Menu contestuale (**OK** tenuto premuto) su un episodio: **Scegli un'altra fonte** e, con la [Libreria](#libreria) attiva, *Aggiungi alla libreria di Stream4Me*.
+
 ## Guardare un film o un episodio
 
-1. Apri la scheda dal poster. Per le serie scegli stagione ed episodio.
-2. **Riproduci**. Si apre la finestra delle fonti:
+1. **OK** sul film o sull'episodio. Si apre la finestra delle fonti:
 
    ![Fonti](img/fonti-anime.png)
 
    - in alto il titolo (e per le serie *S06E01 · titolo dell'episodio*);
-   - sotto, lo stato: *Cerco su 6 siti… 3 completati · 4 fonti*, poi *Ricerca completata in 14 s*;
+   - sotto, lo stato: *Cerco su 3 siti… 1 completati · 2 fonti*, poi *Ricerca completata in 7 s*;
    - ogni riga è un sito: **lingua** (ITA / Sub-ITA), **episodio** trovato e, se il sito divide la stagione in parti, quale parte (es. *Stone Ocean Parte 2 · Ep. 3*). Per i film: la qualità, es. *HD*;
    - le fonti compaiono man mano: puoi sceglierne una senza aspettare le altre.
-3. Scegli una fonte: Stream4Me mostra i server disponibili (*Choose an option*). Scegline uno e parte il video.
+2. Scegli una fonte e parte il video. Solo se la fonte ha più server, o più qualità, si sceglie anche quello.
+
+**Avvio automatico.** Non c'è niente da scegliere se il ponte conosce già la fonte: la stessa usata l'ultima volta per quel titolo. La finestra mostra *Apro StreamingCommunity · ITA…* e il video parte. **Indietro** in quel momento ferma l'avvio e lascia scegliere; un secondo Indietro chiude. Per avere sempre la scelta, o per far partire da solo anche un titolo con una fonte sola: **Impostazioni del ponte › Riproduzione**.
+
+**Cambiare fonte.** Menu contestuale sul film o sull'episodio › **Scegli un'altra fonte**. Da lì in poi il ponte ricorda la nuova.
+
+**Se una fonte non funziona** la finestra resta aperta, la segna *Non funziona* e se ne sceglie un'altra.
+
+**Riprendere.** Se avevi lasciato il video a metà, una domanda propone da dove ripartire.
 
 Casi particolari:
 - **"… · scegli l'episodio"**: il sito ha la serie ma non numera gli episodi in modo affidabile. Si apre il suo elenco con l'episodio cercato già evidenziato.
 - **Cerca a mano in Stream4Me** (sempre in fondo): apre la ricerca di Stream4Me con il titolo già scritto.
-- **Indietro** chiude la finestra e ferma la ricerca.
+- **Indietro** chiude la finestra e ferma la ricerca (due volte se un video stava per partire da solo).
 
 ## Trakt
 
-- Ogni film o episodio aperto da **Riproduci** viene registrato su Trakt: oltre l'80% circa diventa *visto*, prima resta *in corso* e compare in **Continua a guardare**.
+- Ogni film o episodio aperto dal ponte viene registrato su Trakt: oltre l'80% circa diventa *visto*, prima resta *in corso* e compare in **Continua a guardare**.
 - I titoli aperti direttamente dalle righe di Stream4Me (es. *AnimeUnity - Ultimi episodi*) Trakt li riconosce solo dal titolo: possono non essere registrati.
 - **Watchlist**: menu contestuale su un poster (tasto menu, o OK tenuto premuto) → opzioni di Trakt / sincronizzazione → watchlist.
-- Le righe di TMDb Helper si aggiornano periodicamente, non all'istante.
+- *Continua a guardare* e *Prossimi episodi* si aggiornano entro un minuto dalla fine di un video. Serve averne visto almeno l'1%: sotto, Trakt non lo registra.
 
 ## Rendere la ricerca più veloce
 
@@ -73,6 +101,8 @@ Il ponte cerca solo sui siti scelti. Di partenza sono **StreamingCommunity** per
 ![Siti in cui cercare](img/siti.png)
 
 Per cambiarli: **S4Me Ponte › Siti in cui cercare** (oppure **Impostazioni del ponte › Ricerca**), spunta i siti e premi **OK**. **Ripristina i siti predefiniti** torna a questi tre. È la stessa impostazione di *Stream4Me › Impostazioni › Ricerca › Canali inclusi nella ricerca*: cambiarla in un posto la cambia anche nell'altro.
+
+L'elenco mostra tutti i siti che Stream4Me tiene attivi e permette di cercare, torrent esclusi: 13 nella versione 1.7.8. Stream4Me contiene i file di oltre 50 siti, ma gli autori ne hanno spenti 36 perché chiusi o non funzionanti; se ne riaccendono uno compare da solo.
 
 Meno siti = ricerca più veloce: con i sei siti attivi in origine JoJo S06E02 richiedeva 19 s. Per gli anime due siti si completano a vicenda: AnimeSaturn trova JoJo S06E02 come "Ep. 2 di Steel Ball Run" in 4,5 s, AnimeUnity lo ha come "Ep. 1 di Steel Ball Run 2nd - 3rd Stage". Se un anime non si trova ancora, aggiungi AnimeWorld.
 
@@ -85,15 +115,23 @@ Per film e serie non c'è un secondo sito allo stesso livello di StreamingCommun
 
 Si possono comunque aggiungere da **Siti in cui cercare**: un link rimosso dà l'errore *The file does not exist or has been deleted* e si riprova con un'altra fonte.
 
-Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM). Le fonti compaiono man mano: si può scegliere già dalla prima.
+Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM) con la 0.7.0. Le fonti compaiono man mano: si può scegliere già dalla prima.
 
 | Titolo | Prima fonte | Tutte le fonti |
 |---|---|---|
-| Inception, Dune - Parte due (film) | 1,5–3,5 s | 1,5–3,5 s |
-| Stranger Things S04E01, Breaking Bad S02E05 | 20 s | 20 s |
-| JoJo S06E02 (anime) | 4,5 s (AnimeSaturn) | 9 s |
-| Frieren S01E05 | 4 s | 6 s |
-| One Piece S01E10 (oltre 1000 episodi) | 15 s | 45 s |
+| Il Trono di Spade S03E05 | 4 s | 4 s |
+| JoJo S06E01 (anime) | 2,7 s | 4,4 s |
+| L'attacco dei giganti S02E03 (anime) | 5,6 s | 7 s |
+| Orb S01E05 (anime) | 7 s | 7 s |
+
+| Dal clic al video | Tempo |
+|---|---|
+| Inception, la prima volta | 10 s |
+| Inception, le volte successive | 5–7 s |
+| Episodio dalla scheda della serie | 4–5 s |
+| Anime da AnimeSaturn, dopo aver scelto la fonte | 7 s |
+
+Appena tornati alla home i tempi sono più lunghi (fino a 10 s), perché Kodi sta ricaricando tutte le righe.
 
 ## Impostazioni del ponte
 
@@ -103,8 +141,11 @@ Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM). Le fonti
 
 | Sezione | Voce | Cosa fa |
 |---|---|---|
+| Riproduzione | Parti subito con l'ultima fonte usata per lo stesso titolo | Attivo di serie. Spento, la finestra delle fonti aspetta sempre la tua scelta. |
+| Riproduzione | Parti subito anche se si trova una fonte sola | Spento di serie. |
 | Ricerca | Siti in cui cercare | Sceglie i siti usati dalla finestra delle fonti. |
 | Ricerca | Ripristina i siti predefiniti | StreamingCommunity, AnimeUnity e AnimeSaturn. |
+| Ricerca | Ricorda i titoli aperti e mostrali in Cerca | Attivo di serie. Spento, Cerca parte vuota e non si registra più niente. |
 | Home | Voce Libreria nel menu | Mette o toglie la [Libreria](#libreria) tra Anime e Cerca. Spenta di serie. |
 | Aggiornamenti | Controlla e installa gli aggiornamenti all'avvio di Kodi | Attivo di serie: un minuto e mezzo dopo l'avvio il ponte controlla le release su GitHub e installa la nuova versione (vedi sotto). |
 | Aggiornamenti | Controlla adesso | Lo stesso controllo, subito, con l'esito a schermo. |
@@ -114,7 +155,7 @@ Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM). Le fonti
 
 Circa un minuto e mezzo dopo l'avvio di Kodi (per non rallentare il caricamento della home) il ponte legge l'ultima release di [questa repo](https://github.com/Lurpigi/kodi-stile-stremio/releases). Se è più nuova di quella installata scarica lo zip, controlla che il suo SHA-256 sia quello pubblicato nella release e lo installa al posto della versione attuale; poi compare la notifica *Aggiornato alla versione …*. Le modifiche valgono dalla ricerca successiva, senza riavviare.
 
-Se la release cambia la home, la nuova home arriva solo rilanciando **Configura tutto**: lo dice la nota della versione.
+Se la release cambia la home, la nuova home arriva solo rilanciando **Configura tutto**: lo dice la nota della versione. Fa eccezione la 0.7.0, che al primo avvio porta da sola le righe esistenti alle nuove (una copia dei file di prima resta accanto, con estensione `.prima-0.7`).
 
 Per controllare subito: **Impostazioni del ponte › Aggiornamenti › Controlla adesso**. Se GitHub non risponde (rete assente) il controllo riprova all'avvio successivo; si può sempre aggiornare a mano come spiegato in [installazione.md](installazione.md#da-kodi-già-configurato-aggiornamento-del-ponte).
 

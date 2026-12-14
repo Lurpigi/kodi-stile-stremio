@@ -5,23 +5,38 @@
 ```
 plugin.video.s4me.bridge/        l'addon (quello che va nello zip)
   addon.xml                      id, versione, dipendenza da Stream4Me
-  main.py                        ingresso: menu, Riproduci, righe leggere (mode=lista), setup
+  main.py                        ingresso: righe pronte con disegna.py, il resto a principale.py
+  principale.py                  legge ?mode=… e chiama il modulo giusto
+  avvio.py                       dal titolo al video: fonti, scelta, riproduzione, memoria
   fonti.py                       ricerca parallela, riconoscimento titoli/stagioni, episodi
   finestra.py                    finestra delle fonti che si riempie man mano
+  riproduci.py                   prepara e avvia il video con le funzioni di Stream4Me
+  serie.py                       scheda unica della serie
+  righe.py                       righe della home (ROWS), come si preparano
+  disegna.py                     copie delle righe e loro disegno (pochi import: va tenuto leggero)
+  cerca.py                       voce Cerca: tastiera, risultati, titoli recenti
+  cronologia.py                  titoli aperti di recente
+  libreria.py                    Libreria (videoteca di Stream4Me)
+  memoria.py                     cosa si ricorda di ogni titolo
+  veloce.py                      richieste in meno, solo nel processo del ponte
+  tmdb_dati.py                   richieste a TMDB
+  comune.py                      log, file di dati, caricamento e chiusura di Stream4Me
+  contesto.py, contesto_fonte.py voci del menu contestuale
+  home.py                        porta la home di prima della 0.7 alle righe nuove
   setup.py                       "Configura tutto" e "Collega Trakt"
   siti.py                        siti usati dalla ricerca, predefiniti
   aggiorna.py                    aggiornamento dalle release di GitHub (verifica SHA-256)
-  service.py                     all'avvio di Kodi: controllo aggiornamenti dopo 90 s
+  service.py                     sempre attivo: righe scadute, Libreria, aggiornamenti
   resources/settings.xml         Impostazioni del ponte
   resources/setup/               file copiati da Configura tutto
     s4me.json                    player di TMDb Helper
     mainmenu.DATA.xml            menu della home  ┐ generati da tools/genera_home.py
     skin.arctic.zephyr.mod.properties  righe     ┘
     advancedsettings.xml         cache immagini ridotta
-  resources/skins/Default/       layout della finestra delle fonti
+  resources/skins/Default/       layout di fonti, scheda della serie e Cerca
 tools/
   genera_home.py                 menu e righe della home (modifica qui, poi rigenera)
-  s4me_liste.json                elementi di Stream4Me usati come righe
+  genera_tastiera.py             tasti della pagina Cerca
   build_zip.py                   crea dist/plugin.video.s4me.bridge-<versione>.zip e il suo .sha256
   dev/rpc.py, dev/ls.sh          JSON-RPC verso Kodi, per le prove
 docs/                            guide
@@ -35,7 +50,7 @@ docs/                            guide
 
 ```
 python tools/build_zip.py
-gh release create v0.5.0 dist/plugin.video.s4me.bridge-0.5.0.zip dist/plugin.video.s4me.bridge-0.5.0.zip.sha256 --title "S4Me Ponte 0.5.0" --notes-file note.md
+gh release create v0.7.0 dist/plugin.video.s4me.bridge-0.7.0.zip dist/plugin.video.s4me.bridge-0.7.0.zip.sha256 --title "S4Me Ponte 0.7.0" --notes-file note.md
 ```
 
 ## adb sulla TV
@@ -61,8 +76,7 @@ $K/temp/kodi.log                        log
 Copiare il ponte sulla TV:
 
 ```
-adb push plugin.video.s4me.bridge/main.py plugin.video.s4me.bridge/fonti.py \
-         plugin.video.s4me.bridge/finestra.py plugin.video.s4me.bridge/setup.py \
+adb push plugin.video.s4me.bridge/*.py plugin.video.s4me.bridge/addon.xml plugin.video.s4me.bridge/resources \
          /sdcard/Android/data/org.xbmc.kodi/files/.kodi/addons/plugin.video.s4me.bridge/
 ```
 
@@ -93,6 +107,11 @@ tools/dev/ls.sh "plugin://plugin.video.themoviedb.helper/?info=trakt_trending&tm
 adb forward --remove-all                # a fine prove
 ```
 
+Tre cose da sapere nelle prove:
+- **Trakt.** Un video di prova finisce nella cronologia vera: portarlo oltre l'80% lo segna come visto. Durante le prove imposta sull'elemento la proprietà `script.trakt.exclude` (in `riproduci.deliver`, dopo `setPath`), e toglila alla fine.
+- **Finestre.** `Files.GetDirectory` su un indirizzo che apre una finestra (scheda, fonti) blocca JSON-RPC, e `Addons.ExecuteAddon` apre l'indirizzo come cartella, che Kodi ricarica a fine video. Meglio arrivarci dalla home con `Input.*`, o usare la modalità debug qui sotto.
+- **Arresti di Kodi.** Non lasciano traccia in `kodi.log`: la causa è in `adb logcat -d -b crash`.
+
 ## Modalità debug della ricerca
 
 Aggiungendo `&debug=1` a un URL di film o episodio, la ricerca gira senza finestra e scrive tempi e fonti nel log:
@@ -112,17 +131,18 @@ Casi di prova usati:
 
 | Caso | URL (parametri) | Atteso |
 |---|---|---|
-| Film | `type=movie&tmdb=27205` (Inception) | 3 fonti in < 10 s |
+| Film | `type=movie&tmdb=27205` (Inception) | StreamingCommunity in < 5 s |
 | Serie con stagioni sul sito | `type=episode&tmdb=1396&season=2&episode=5` (Breaking Bad) | tutte su 2x05 |
+| Anime con titolo diverso in italiano | `type=episode&tmdb=204635&season=1&episode=5` (Orb) | AnimeUnity e AnimeSaturn, Ep. 5 |
 | Anime, stagione con nome | `type=episode&tmdb=45790&season=6&episode=1` (JoJo, Steel Ball Run) | Ep. 1 di Steel Ball Run, ITA e Sub-ITA |
 | Anime diviso in parti | `type=episode&tmdb=45790&season=5&episode=15` | Parte 2 · Ep. 3, oppure "scegli l'episodio" |
 | Anime lungo | `type=episode&tmdb=37854&season=1&episode=10` (One Piece) | Ep. 10, nessun remake 2023 |
 
-## Ricavare una riga di Stream4Me
+## Aggiungere una riga di Stream4Me
 
 1. Elenca il menu del canale: `tools/dev/ls.sh "plugin://plugin.video.s4me/?channel=streamingcommunity&action=mainlist"`.
-2. Copia il campo `file` della voce (es. *Aggiunti di recente*) in `tools/s4me_liste.json` con un nome.
-3. Usala in `tools/genera_home.py` (`S4ME_LISTS['nome']`), rigenera e rilancia Configura tutto.
+2. Il campo `file` della voce (es. *Aggiunti di recente*) è un elemento di Stream4Me in base64: servono `channel`, `action`, `args` e la parte finale di `url`.
+3. Aggiungi la riga a `ROWS` in `righe.py` con `_s4me(...)`, usala in `tools/genera_home.py` con `riga('nome')`, rigenera e rilancia Configura tutto.
 
 ## Ripristinare la TV di prova
 

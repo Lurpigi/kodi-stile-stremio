@@ -10,7 +10,7 @@
   la proprieta' REVISION, che il servizio cambia quando cambia il contenuto della videoteca
   (watch), anche se il titolo e' stato aggiunto o tolto da Stream4Me;
 - "Aggiungi alla libreria di Stream4Me" nel menu contestuale dei titoli di TMDb Helper
-  (contesto.py -> main.add_to_library). Si toglie un titolo dal suo menu contestuale nella
+  (contesto.py -> principale.add_to_library). Si toglie un titolo dal suo menu contestuale nella
   riga della Libreria, che e' quello di Stream4Me.
 
 La videoteca resta quella di Stream4Me: quello che si aggiunge dal suo menu compare qui, e
@@ -111,25 +111,44 @@ def sync(log):
 
 
 def signature():
-    """Impronta dei titoli nella videoteca di Stream4Me (nomi delle cartelle di serie e film)."""
+    """Impronta della videoteca di Stream4Me: titoli presenti e, se e' sul disco della TV, data
+    delle loro schede .nfo (cambiano anche quando un titolo viene segnato come visto)."""
     import hashlib
     s4me = xbmcaddon.Addon('plugin.video.s4me')
     root = s4me.getSetting('videolibrarypath').rstrip('/\\')
-    names = []
+    local = xbmcvfs.translatePath(root)
+    names = [s4me.getAddonInfo('version')]
     for key in ('folder_tvshows', 'folder_movies'):
-        folders, _ = xbmcvfs.listdir('%s/%s/' % (root, s4me.getSetting(key)))
-        names.append('|'.join(sorted(folders)))
+        folder = s4me.getSetting(key)
+        titles, _ = xbmcvfs.listdir('%s/%s/' % (root, folder))
+        for title in sorted(titles):
+            stamp = ''
+            if os.path.isdir(local):
+                path = os.path.join(local, folder, title)
+                stamp = max([f.stat().st_mtime for f in os.scandir(path) if f.name.endswith('.nfo')] or [0])
+            names.append('%s|%s|%s' % (key, title, stamp))
     return hashlib.md5('\n'.join(names).encode('utf-8')).hexdigest()[:10]
 
 
 def watch():
-    """Se la videoteca e' cambiata, cambia REVISION: le righe della Libreria si ricaricano."""
+    """Se la videoteca e' cambiata, cambia REVISION: le righe della Libreria si ricaricano.
+
+    Dopo l'avvio REVISION e' vuota e le righe mostrano la loro copia: se e' ancora buona non si
+    tocca niente, altrimenti si ricaricherebbero per nulla.
+    """
     if not enabled():
         return
     value = signature()
     home = xbmcgui.Window(10000)
-    if home.getProperty(REVISION) != value:
-        home.setProperty(REVISION, value)
+    current = home.getProperty(REVISION)
+    if current == value:
+        return
+    if not current:
+        import disegna
+        stamps = [(disegna.read_copy('libreria_' + kind) or {}).get('stamp') for kind in KINDS]
+        if all(s == value for s in stamps):
+            return
+    home.setProperty(REVISION, value)
 
 
 EMPTY = {'serie': 'Nessuna serie nella libreria', 'film': 'Nessun film nella libreria'}
@@ -138,47 +157,66 @@ HELP = ('Tieni premuto OK su un film o una serie (nei menu Film, Serie TV e Anim
         'nella Libreria. Vale anche "Aggiungi alla videoteca" dentro Stream4Me.')
 
 
-def add_placeholder(kind, handle):
-    import xbmcplugin
+def placeholder(kind):
+    """Casella che spiega come aggiungere titoli, nel formato di disegna.draw."""
     icon = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon().getAddonInfo('path')), 'icon.png')
-    li = xbmcgui.ListItem(EMPTY[kind])
-    li.setArt({'icon': icon, 'thumb': icon, 'poster': icon})
-    li.getVideoInfoTag().setPlot(HELP)
-    li.setProperty('IsPlayable', 'false')
-    xbmcplugin.addDirectoryItem(handle, 'plugin://plugin.video.s4me.bridge/?mode=libreria_aiuto', li, isFolder=False)
+    return {'label': EMPTY[kind], 'url': 'plugin://plugin.video.s4me.bridge/?mode=libreria_aiuto',
+            'art': {'icon': icon, 'thumb': icon, 'poster': icon}, 'info': {'title': EMPTY[kind], 'plot': HELP}}
 
 
 def show_help():
     xbmcgui.Dialog().ok('Libreria', HELP)
 
 
-def render(kind, handle, shrink_item, log):
+def render(kind, handle):
     """Riga della Libreria: i titoli salvati nella videoteca di Stream4Me.
 
-    Usa le funzioni della videoteca di Stream4Me e lascia disegnare la lista a Stream4Me:
-    aprire un titolo o usare il suo menu contestuale (togli, segna come visto...) e' come
-    farlo dal menu Videoteca. Le voci "Aggiorna videoteca" e "Configura" restano fuori.
-    Niente cache: la videoteca e' sul disco e si legge in un attimo.
+    L'elenco lo fa Stream4Me, ma caricarlo costa 4-6 secondi su una TV lenta e la home chiede le
+    righe a ogni ritorno: se ne tiene una copia (disegna.py), rifatta qui quando cambia
+    signature(). Gli indirizzi sono quelli di Stream4Me: aprire un titolo o usare il suo menu contestuale (togli, segna come
+    visto...) e' come farlo dal menu Videoteca.
 
     Una riga vuota resta nascosta e la skin non la ricarica piu' (Kodi aggiorna solo le righe
     visibili): senza titoli la riga mostra una casella che spiega come aggiungerne.
     """
-    import sys
-    import xbmcplugin
+    import comune
+    import disegna
+    import righe
+    stamp = signature()
+    saved = disegna.read_copy('libreria_' + kind) or {}
+    if saved.get('stamp') == stamp:
+        items = saved['items']
+    else:
+        items = righe.keep('libreria_' + kind, fetch(kind) or [placeholder(kind)], stamp=stamp)
+    comune.log('libreria %s: %d items' % (kind, len(items)))
+    disegna.draw(items, handle)
+
+
+def fetch(kind):
+    """I titoli della videoteca, nel formato di disegna.draw."""
+    import comune
+    import righe
+    comune.load_s4me()
     from core.item import Item
-    from platformcode import platformtools
-    action = KINDS[kind]
-    parent = Item(channel='videolibrary', action=action)
+    from platformcode import platformtools, shortcuts
+    parent = Item(channel='videolibrary', action=KINDS[kind])
     module = platformtools.channelImport('videolibrary')
-    itemlist = [it for it in getattr(module, action)(parent) or [] if it.nfo]
-    log('libreria %s: %d titles' % (kind, len(itemlist)))
-    if not itemlist:
-        add_placeholder(kind, handle)
-        xbmcplugin.endOfDirectory(handle, succeeded=True)
-        return
-    for it in itemlist:
-        shrink_item(it)
+    common = [list(c) for c in shortcuts.context()]
+    items = []
+    for it in getattr(module, parent.action)(parent) or []:
+        if not it.nfo:                      # "Aggiorna videoteca" e "Configura"
+            continue
+        righe.shrink_item(it)
         # Stream4Me segna con un pallino le serie che non cerca nuovi episodi: sotto un poster e' rumore
         it.title = it.title.replace(' [B]\u2022[/B]', '')
-    sys.argv[0] = 'plugin://plugin.video.s4me/'   # i link degli elementi vanno a S4Me
-    platformtools.render_items(itemlist, parent)
+        url, info = it.tourl(), it.infoLabels
+        art = {'poster': it.thumbnail, 'thumb': it.thumbnail, 'icon': it.thumbnail, 'fanart': it.fanart}
+        art.update((k, info.get(k)) for k in ('landscape', 'clearlogo', 'clearart', 'banner'))
+        items.append({
+            'label': it.title, 'url': comune.S4ME + '?' + url, 'folder': it.action not in ('play', 'findvideos', ''),
+            'art': {k: v for k, v in art.items() if v},
+            'menu': common + [list(c) for c in platformtools.set_context_commands(it, url, parent)],
+            'info': {'type': it.contentType, 'tmdb': info.get('tmdb_id'), 'title': it.title, 'plot': info.get('plot'),
+                     'year': righe.number(info.get('year')), 'rating': righe.number(info.get('rating')),
+                     'playcount': info.get('playcount'), 'show': it.title if kind == 'serie' else ''}})
+    return items

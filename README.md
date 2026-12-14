@@ -4,7 +4,9 @@ Trasforma Kodi su Android TV in una home a poster simile a Stremio, **senza torr
 
 - **righe di copertine** per Film, Serie TV e Anime: tendenze, consigliati e "Continua a guardare" da Trakt, novità di StreamingCommunity e AnimeUnity;
 - **menu a sinistra**: da qualsiasi riga basta premere ← (o Indietro) per tornarci;
-- scegli un titolo (per le serie stagione ed episodio) e premi **Riproduci**: una finestra si riempie **man mano** con i siti di [Stream4Me](https://stream4me.github.io/) che lo hanno, già sull'episodio giusto. Scegli sito e lingua, poi il server;
+- scegli un film, o un episodio dalla **scheda unica** della serie: una finestra si riempie **man mano** con i siti di [Stream4Me](https://stream4me.github.io/) che lo hanno, già sull'episodio giusto. Scegli sito e lingua e parte il video;
+- gli **episodi successivi partono da soli** con la stessa fonte, senza cercare di nuovo;
+- **Cerca** ha la tastiera a sinistra e i risultati a destra, che cambiano a ogni lettera, e ricorda i titoli aperti di recente;
 - **Trakt** registra cosa guardi, così "Continua a guardare", "Prossimi episodi" e i consigliati si aggiornano da soli.
 
 Stream4Me non viene modificato: i suoi aggiornamenti continuano ad arrivare normalmente.
@@ -12,7 +14,8 @@ Stream4Me non viene modificato: i suoi aggiornamenti continuano ad arrivare norm
 | Home | Scelta della fonte |
 |---|---|
 | ![Home con menu a sinistra](docs/img/home-menu.png) | ![Fonti per JoJo S06E01](docs/img/fonti-anime.png) |
-| ![Righe di poster](docs/img/home-strisce.png) | ![Fonti per un film](docs/img/fonti-film.png) |
+| ![Righe di poster](docs/img/home-strisce.png) | ![Scheda della serie](docs/img/scheda-serie.png) |
+| ![Cerca](docs/img/cerca.png) | |
 
 ## Come è fatto
 
@@ -24,17 +27,16 @@ Stream4Me non viene modificato: i suoi aggiornamenti continuano ad arrivare norm
 | [Arctic Zephyr - Reloaded](https://github.com/beatmasterRS/skin.arctic.zephyr.mod) | La skin a righe di poster | Repository ufficiale di Kodi |
 | [Skin Shortcuts](https://github.com/mikesilvo164/script.skinshortcuts) | Menu e righe della home | Repository ufficiale di Kodi |
 | [Trakt](https://github.com/trakt/script.trakt) | Registra cosa guardi su [trakt.tv](https://trakt.tv) | Repository ufficiale di Kodi |
-| **S4Me Ponte** (`plugin.video.s4me.bridge`, questa repo) | Collega TMDb Helper a Stream4Me, finestra delle fonti, righe leggere, Libreria (videoteca di Stream4Me), **"Configura tutto"** | [Release](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo |
+| **S4Me Ponte** (`plugin.video.s4me.bridge`, questa repo) | Collega TMDb Helper a Stream4Me, finestra delle fonti, scheda della serie, riproduzione, righe pronte, Libreria (videoteca di Stream4Me), **"Configura tutto"** | [Release](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo |
 
 ```
-Home (Arctic Zephyr - Reloaded)
-  ├─ riga Trakt/TMDB ──► scheda TMDb Helper ──► Riproduci
-  │                                                │  player "Stream4Me"
-  │                                                ▼
-  │                       S4Me Ponte: ricerca parallela su tutti i siti di Stream4Me
-  │                       → fonti mostrate appena arrivano, episodio già risolto
-  │                                                │
-  └─ riga novità S4Me ──► (S4Me Ponte, immagini leggere) ──► Stream4Me ──► server ──► video
+Home (Arctic Zephyr - Reloaded), righe pronte di S4Me Ponte
+  ├─ film o episodio ─────────────────────────┐
+  ├─ serie ──► scheda unica: stagioni, episodi ┤
+  │                                            ▼
+  │            S4Me Ponte: ricerca parallela sui siti scelti, o la fonte dell'ultima volta
+  │                                            │
+  └─ novità dei siti ──────────────────────────┴──► video (con le funzioni di Stream4Me)
 ```
 
 ## Installazione

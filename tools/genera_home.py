@@ -11,34 +11,21 @@ import json
 import os
 import sys
 import xml.etree.ElementTree as ET
-from urllib.parse import quote
 
 TMDBH = 'plugin://plugin.video.themoviedb.helper/?info='
 S4ME = 'plugin://plugin.video.s4me/'
 BRIDGE = 'plugin://plugin.video.s4me.bridge/'
 
-# Liste di Stream4Me (elementi del menu del canale, codificati da S4Me stesso).
-# Ricavate con Files.GetDirectory su ?channel=<canale>&action=mainlist.
-# Passano dal ponte (mode=lista), che riduce le immagini: S4Me usa immagini TMDB
-# "original" (fino al 4K) che su una TV da 1 GB di RAM fanno chiudere Kodi.
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 's4me_liste.json'), encoding='utf-8') as _f:
-    _RAW = json.load(_f)
-S4ME_LISTS = {k: 'plugin://plugin.video.s4me.bridge/?mode=lista&item=' + quote(v.split('?', 1)[1], safe='')
-              for k, v in _RAW.items()}
+# Le righe passano dal ponte, che le tiene pronte sul disco e le aggiorna dopo
+# (plugin.video.s4me.bridge/righe.py: li' c'e' la lista che sta dietro a ogni nome).
+
+
+def riga(name):
+    return BRIDGE + '?mode=riga&id=%s&v=$INFO[Window(Home).Property(s4me_ponte.riga.%s)]' % (name, name)
 
 
 def tmdbh(info):
     return TMDBH + info
-
-
-# Anime = serie giapponesi. Il genere "Animation" non basta: comprende anche I Simpson o Arcane.
-# TMDb Helper accetta un solo filtro e una sola esclusione per lista, quindi si divide per paese:
-# la riga Anime tiene le serie giapponesi, la riga Serie TV le esclude, e ogni serie finisce in una
-# sola delle due. Il paese e' "Japan" in Continua a guardare e "JP" in altre liste: si filtra su
-# entrambi (TMDb Helper separa i valori con " / ", e confronta con "contiene", senza maiuscole).
-_GIAPPONE = quote('Japan / JP', safe='')
-SOLO_ANIME = '&filter_key=country&filter_value=' + _GIAPPONE
-SENZA_ANIME = '&exclude_key=country&exclude_value=' + _GIAPPONE
 
 
 # Kodi ricarica una riga solo quando cambia il suo indirizzo: il servizio del ponte cambia questa
@@ -53,23 +40,23 @@ MENU = [
         # di cui i personali spesso vuoti (e quindi non caricati).
         # I widget personali di Trakt stanno in cima: finche' l'account non ha cronologia
         # sono vuoti e la skin li salta; si riempiono da soli quando Trakt sa cosa guardi.
-        ('Continua a guardare', 'movies', tmdbh('sync_ondeck&tmdb_type=movie')),
-        ('Consigliati per te', 'movies', tmdbh('trakt_recommendations&tmdb_type=movie')),
-        ('Di tendenza', 'movies', tmdbh('trakt_trending&tmdb_type=movie')),
-        ('StreamingCommunity - Aggiunti di recente', 'movies', S4ME_LISTS['sc_film_recenti']),
-        ('I più visti della settimana', 'movies', tmdbh('trakt_mostviewers&tmdb_type=movie')),
+        ('Continua a guardare', 'movies', riga('film_continua')),
+        ('Consigliati per te', 'movies', riga('film_consigliati')),
+        ('Di tendenza', 'movies', riga('film_tendenza')),
+        ('StreamingCommunity - Aggiunti di recente', 'movies', riga('film_sc')),
+        ('I più visti della settimana', 'movies', riga('film_visti')),
     ]),
     ('Serie TV', 'serietv', 'ActivateWindow(Videos,"%s",return)' % tmdbh('dir_tv'), 'tv.png', [
-        ('Continua a guardare', 'episodes', tmdbh('sync_ondeck&tmdb_type=tv' + SENZA_ANIME)),
-        ('Prossimi episodi', 'episodes', tmdbh('sync_nextepisodes&tmdb_type=tv' + SENZA_ANIME)),
-        ('Consigliate per te', 'tvshows', tmdbh('trakt_recommendations&tmdb_type=tv')),
-        ('Di tendenza', 'tvshows', tmdbh('trakt_trending&tmdb_type=tv')),
-        ('StreamingCommunity - Aggiunti di recente', 'tvshows', S4ME_LISTS['sc_serie_recenti']),
+        ('Continua a guardare', 'episodes', riga('serie_continua')),
+        ('Prossimi episodi', 'episodes', riga('serie_prossimi')),
+        ('Consigliate per te', 'tvshows', riga('serie_consigliate')),
+        ('Di tendenza', 'tvshows', riga('serie_tendenza')),
+        ('StreamingCommunity - Aggiunti di recente', 'tvshows', riga('serie_sc')),
     ]),
     ('Anime', 'anime', 'ActivateWindow(Videos,"%s?channel=animeunity&action=mainlist",return)' % S4ME, 'tv.png', [
-        ('Continua a guardare', 'episodes', tmdbh('sync_ondeck&tmdb_type=tv' + SOLO_ANIME)),
-        ('Prossimi episodi', 'episodes', tmdbh('sync_nextepisodes&tmdb_type=tv' + SOLO_ANIME)),
-        ('AnimeUnity - Ultimi episodi', 'episodes', S4ME_LISTS['animeunity_ultimi']),
+        ('Continua a guardare', 'episodes', riga('anime_continua')),
+        ('Prossimi episodi', 'episodes', riga('anime_prossimi')),
+        ('AnimeUnity - Ultimi episodi', 'episodes', riga('anime_unity')),
     ]),
     # La voce Libreria e' nei file, ma "Configura tutto" la lascia solo se e' attiva nelle
     # impostazioni del ponte, che la mettono e la tolgono (plugin.video.s4me.bridge/libreria.py).
@@ -78,7 +65,7 @@ MENU = [
         ('Serie TV', 'tvshows', BRIDGE + '?mode=libreria&tipo=serie' + LIBRERIA_V),
         ('Film', 'movies', BRIDGE + '?mode=libreria&tipo=film' + LIBRERIA_V),
     ]),
-    ('Cerca', 'cerca', 'ActivateWindow(Videos,"%s",return)' % tmdbh('dir_multisearch'), 'video-addons.png', []),
+    ('Cerca', 'cerca', 'RunPlugin(%s?mode=cerca)' % BRIDGE, 'video-addons.png', []),
     ('Stream4Me', 'plugin.video.s4me', 'ActivateWindow(Videos,"%s",return)' % S4ME, 'video-addons.png', []),
 ]
 FIXED = [  # voci di sistema della skin, invariate

@@ -11,7 +11,7 @@ Passi, tutti ripetibili:
   6. scrive advancedsettings.xml (immagini in cache piu' leggere), se non esiste;
   7. la prima volta limita la ricerca ai siti predefiniti (siti.py);
   8. propone l'autorizzazione di Trakt.
-Richiede main.load_s4me() (per i siti).
+Richiede comune.load_s4me() (per i siti).
 """
 import json
 import os
@@ -52,6 +52,7 @@ SKIN_BOOLS = [
     'home.modernwidgets',
     'home.vertical.widgets',                         # righe di widget impilate
     'disable.widgets.onback.go.back.to.position.0',  # Indietro porta subito al menu
+    'disable.startup.window',                        # niente schermata iniziale di 4 secondi
 ]
 SKIN_BOOLS_OFF = [
     'enable.widgets.onup.go.back.to.last.widget',    # niente giro dalla prima all'ultima riga

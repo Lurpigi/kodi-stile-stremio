@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.s4me.bridge" name="S4Me Ponte" version="0.6.0" provider-name="Lurpigi">
+<addon id="plugin.video.s4me.bridge" name="S4Me Ponte" version="0.7.0" provider-name="Lurpigi">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="plugin.video.s4me"/>
@@ -12,20 +12,24 @@
         <menu id="kodi.core.main">
             <item library="contesto.py">
                 <label>Aggiungi alla libreria di Stream4Me</label>
-                <visible>String.IsEqual(Window(Home).Property(s4me_ponte.libreria),true) + String.Contains(ListItem.FolderPath,plugin.video.themoviedb.helper) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                <visible>String.IsEqual(Window(Home).Property(s4me_ponte.libreria),true) + [String.Contains(ListItem.FolderPath,plugin.video.themoviedb.helper) | String.Contains(ListItem.FolderPath,plugin.video.s4me.bridge)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+            </item>
+            <item library="contesto_fonte.py">
+                <label>Scegli un'altra fonte</label>
+                <visible>[String.Contains(ListItem.FolderPath,plugin.video.s4me.bridge/?type=) | String.Contains(ListItem.FolderPath,plugin.video.themoviedb.helper)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]</visible>
             </item>
         </menu>
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="it_IT">Collega TMDb Helper a Stream4Me</summary>
         <summary lang="en_GB">Links TMDb Helper to Stream4Me</summary>
-        <description lang="it_IT">Riceve un film o un episodio da TMDb Helper (ID TMDB), lo cerca su tutti i siti di Stream4Me, fa scegliere il sito e passa la riproduzione a Stream4Me. Stream4Me non viene modificato.</description>
-        <description lang="en_GB">Receives a movie or episode from TMDb Helper (TMDB id), searches it on all Stream4Me sites, lets you pick a site and hands playback over to Stream4Me. Stream4Me itself is not modified.</description>
+        <description lang="it_IT">Riceve un film o un episodio da TMDb Helper (ID TMDB), lo cerca sui siti di Stream4Me, fa scegliere il sito e avvia il video con le funzioni di Stream4Me. Stream4Me non viene modificato.</description>
+        <description lang="en_GB">Receives a movie or episode from TMDb Helper (TMDB id), searches it on the Stream4Me sites, lets you pick a site and plays it with Stream4Me's own functions. Stream4Me itself is not modified.</description>
         <platform>all</platform>
         <license>GPL-3.0-or-later</license>
         <assets>
             <icon>icon.png</icon>
         </assets>
-        <news>0.6.0: voce Libreria (videoteca di Stream4Me) attivabile dalle impostazioni, "Aggiungi alla libreria di Stream4Me" nel menu contestuale. 0.5.2: Continua a guardare e Prossimi episodi degli anime nel menu Anime. 0.5.1: AnimeSaturn tra i siti predefiniti. 0.5.0: uscita da Kodi senza blocchi, righe di Stream4Me in cache, impostazioni del ponte (siti preferiti), aggiornamenti automatici da GitHub, anime divisi in "2nd Stage". 0.4.0: "Configura tutto" per installazioni pulite, menu dell'addon, stagione ed episodio passati a Kodi (Trakt registra anche gli anime). 0.3.0: ricerca parallela e progressiva.</news>
+        <news>0.7.0: film ed episodi partono in meno della meta' del tempo, con l'ultima fonte usata e senza altri clic; scheda unica della serie con stagioni ed episodi; righe della home pronte subito e avvio piu' rapido; Cerca con tastiera, risultati a ogni lettera e titoli aperti di recente; corretto un arresto di Kodi aprendo le schede; ricerca piu' veloce e anime trovati anche col titolo inglese o giapponese; "Scegli un'altra fonte" nel menu contestuale. 0.6.0: voce Libreria (videoteca di Stream4Me) attivabile dalle impostazioni, "Aggiungi alla libreria di Stream4Me" nel menu contestuale. 0.5.2: Continua a guardare e Prossimi episodi degli anime nel menu Anime. 0.5.1: AnimeSaturn tra i siti predefiniti. 0.5.0: uscita da Kodi senza blocchi, righe di Stream4Me in cache, impostazioni del ponte (siti preferiti), aggiornamenti automatici da GitHub, anime divisi in "2nd Stage". 0.4.0: "Configura tutto" per installazioni pulite, menu dell'addon, stagione ed episodio passati a Kodi (Trakt registra anche gli anime). 0.3.0: ricerca parallela e progressiva.</news>
     </extension>
 </addon>

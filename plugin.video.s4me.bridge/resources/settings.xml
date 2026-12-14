@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings>
+    <category label="Riproduzione">
+        <setting id="auto_play" label="Parti subito con l'ultima fonte usata per lo stesso titolo" type="bool" default="true"/>
+        <setting id="auto_single" label="Parti subito anche se si trova una fonte sola" type="bool" default="false"/>
+    </category>
     <category label="Ricerca">
         <setting label="Siti in cui cercare" type="action" option="close"
                  action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=siti)"/>
         <setting label="Ripristina i siti predefiniti (StreamingCommunity, AnimeUnity, AnimeSaturn)" type="action" option="close"
                  action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=siti_predefiniti)"/>
+        <setting id="history" label="Ricorda i titoli aperti e mostrali in Cerca" type="bool" default="true"/>
     </category>
     <category label="Home">
         <setting id="show_library" label="Voce Libreria nel menu (la videoteca di Stream4Me), tra Anime e Cerca" type="bool" default="false"/>
@@ -20,5 +25,6 @@
         <setting label="Collega Trakt" type="action" option="close"
                  action="RunPlugin(plugin://plugin.video.s4me.bridge/?mode=trakt)"/>
         <setting id="default_sites_done" type="bool" default="false" visible="false"/>
+        <setting id="rows_migrated" type="bool" default="false" visible="false"/>
     </category>
 </settings>

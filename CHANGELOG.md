@@ -1,5 +1,36 @@
 # Novità
 
+## S4Me Ponte 0.7.0
+
+Dal clic al video in molto meno tempo e con meno passaggi.
+
+- **Video diretto**: il ponte apre il video da solo, senza riavviare Stream4Me e senza la finestra *Choose an option* quando c'è una sola qualità. Mentre scegli la fonte, la prima si prepara già.
+- **Ricorda la serie**: l'episodio successivo parte con il sito e la lingua dell'ultima volta, senza ricerca e senza scelta. **Indietro** ferma l'avvio e lascia scegliere; per cambiare in seguito c'è **Scegli un'altra fonte** nel menu contestuale. Si può spegnere in Impostazioni del ponte › Riproduzione, dove si può anche far partire da solo un titolo con una fonte sola (spento di serie).
+- **Scheda unica della serie**: stagioni ed episodi nella stessa finestra, con i visti di Trakt, già sull'episodio da vedere. Finito un episodio si torna lì, sul successivo.
+- **Ricerca più leggera**: si scarica solo la stagione che serve e gli anime si cercano anche con il titolo inglese e giapponese.
+- **Home subito pronta**: tutte le righe si mostrano dall'ultima copia e si aggiornano dopo, una alla volta. Anche le righe della Libreria.
+- **Avvio più rapido**: aprendo Kodi i poster arrivano in metà tempo. Le righe già pronte si disegnano senza caricare il resto del ponte, il servizio aspetta che la home sia piena e la schermata di avvio della skin (4 s) non c'è più.
+- **Cerca nuova**: tastiera a sinistra e risultati a poster a destra, che cambiano a ogni lettera, film e serie insieme.
+- **Titoli aperti di recente**: con il campo vuoto, Cerca mostra gli ultimi 60 film e serie aperti. Si tolgono uno alla volta (menu contestuale) o tutti insieme. Si può spegnere in Impostazioni del ponte › Ricerca.
+- **Continua a guardare si aggiorna dopo ogni video**: prima un episodio appena iniziato poteva comparire anche dopo mezz'ora, perché TMDb Helper rilegge Trakt al massimo ogni 10 minuti.
+- **Corretto un arresto di Kodi** aprendo o chiudendo la scheda di una serie o la finestra delle fonti: TMDb Helper poteva leggere la finestra mentre veniva distrutta. Ora il ponte la chiude subito e la distrugge qualche secondo dopo.
+- La home esistente passa da sola alle righe nuove al primo avvio: non serve rilanciare Configura tutto, e le righe aggiunte a mano restano.
+- La domanda "Riprendi da…" arriva una volta sola.
+
+| Sulla TV di prova (1 GB di RAM) | 0.6.0 | 0.7.0 |
+|---|---|---|
+| Inception, da OK al video | 28 s | 10 s la prima volta, 5–7 s le successive |
+| Il Trono di Spade S03E05, ricerca | 30 s | 4 s |
+| Orb S01E05 (anime), ricerca | nessuna fonte | 2 fonti in 7 s |
+| Riga della home | diversi secondi | meno di mezzo secondo |
+
+| Dall'apertura di Kodi, sulla stessa TV | Prima di questa modifica | 0.7.0 |
+|---|---|---|
+| Prima riga di Film con i poster | 27 s | 14 s |
+| Tutte le righe | 36 s | 18 s |
+
+Il primo avvio dopo l'aggiornamento è più lento (circa un minuto), perché le righe vanno preparate da capo.
+
 ## S4Me Ponte 0.6.0
 
 - **Libreria**: nuova voce di menu, tra Anime e Cerca, con la videoteca di Stream4Me a poster (una riga per le serie e una per i film). Si accende e si spegne in Impostazioni del ponte › Home; è spenta di serie.
