@@ -38,6 +38,7 @@ tools/
   genera_home.py                 menu e righe della home (modifica qui, poi rigenera)
   genera_tastiera.py             tasti della pagina Cerca
   build_zip.py                   crea dist/plugin.video.s4me.bridge-<versione>.zip e il suo .sha256
+  genera_sorgente.py             pagina della sorgente per Kodi (la usa il workflow)
   dev/rpc.py, dev/ls.sh          JSON-RPC verso Kodi, per le prove
 docs/                            guide
 ```
@@ -52,6 +53,8 @@ docs/                            guide
 python tools/build_zip.py
 gh release create v0.7.0 dist/plugin.video.s4me.bridge-0.7.0.zip dist/plugin.video.s4me.bridge-0.7.0.zip.sha256 --title "S4Me Ponte 0.7.0" --notes-file note.md
 ```
+
+Alla pubblicazione, `.github/workflows/sorgente.yml` mette lo zip dell'ultima release sulla sorgente per Kodi, <https://lurpigi.github.io/kodi-stile-stremio/> (GitHub Pages). Non c'è niente da fare a mano; per rifarla: `gh workflow run sorgente.yml`.
 
 ## adb sulla TV
 

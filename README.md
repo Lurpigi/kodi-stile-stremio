@@ -44,8 +44,8 @@ Home (Arctic Zephyr - Reloaded), righe pronte di S4Me Ponte
 La guida completa, passo per passo da un Kodi appena installato, è in **[docs/installazione.md](docs/installazione.md)**. In breve:
 
 1. installa Kodi 21.3 e attiva *Sorgenti sconosciute*;
-2. aggiungi le sorgenti di Stream4Me e di jurialmunkey e installa i due zip;
-3. installa lo zip di **S4Me Ponte** dalle [release](https://github.com/Lurpigi/kodi-stile-stremio/releases);
+2. aggiungi le sorgenti di Stream4Me, di jurialmunkey e del ponte (`https://lurpigi.github.io/kodi-stile-stremio/`);
+3. da **Installa da file zip** installa Stream4Me, il repository di jurialmunkey e **S4Me Ponte**, in quest'ordine;
 4. apri **S4Me Ponte → Configura tutto**: installa TMDb Helper, skin, Skin Shortcuts e Trakt, poi imposta player, home e skin da solo;
 5. collega Trakt (due codici da inserire su trakt.tv/activate).
 

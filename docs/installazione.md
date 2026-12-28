@@ -2,7 +2,7 @@
 
 Tempo: circa 20 minuti. Ti servono:
 - la TV (o box) Android con telecomando e connessione a internet;
-- un telefono o un PC per scaricare lo zip del ponte e inserire i codici di Trakt;
+- un telefono o un PC per inserire i codici di Trakt;
 - un account gratuito su [trakt.tv](https://trakt.tv/auth/join) (facoltativo, ma senza Trakt non ci sono "Continua a guardare" e consigliati).
 
 I nomi dei menu sono indicati in italiano, con l'inglese tra parentesi: Kodi parte in inglese finché non cambi lingua (passo 2).
@@ -39,12 +39,13 @@ Serve per installare gli zip di Stream4Me, di jurialmunkey e del ponte.
 
 ## 4. Aggiungi le sorgenti dei repository
 
-**Impostazioni › Gestione file › Aggiungi sorgente** (*Settings › File manager › Add source*): seleziona `<Nessuno>` (`<None>`), scrivi l'indirizzo, poi il nome, e conferma con **OK**. Fallo due volte:
+**Impostazioni › Gestione file › Aggiungi sorgente** (*Settings › File manager › Add source*): seleziona `<Nessuno>` (`<None>`), scrivi l'indirizzo, poi il nome, e conferma con **OK**. Fallo tre volte:
 
 | Indirizzo | Nome |
 |---|---|
 | `https://stream4me.github.io/repo/` | `S4Me repo` |
 | `https://jurialmunkey.github.io/repository.jurialmunkey/` | `jurialmunkey` |
+| `https://lurpigi.github.io/kodi-stile-stremio/` | `S4Me Ponte` |
 
 Gli indirizzi vanno scritti esattamente così, con la `/` finale.
 
@@ -62,18 +63,18 @@ Riferimento: istruzioni ufficiali su [stream4me.github.io](https://stream4me.git
 
 Da questo repository arriva **TMDb Helper 6**. Quello nel repository ufficiale di Kodi è più vecchio e non va bene.
 
-## 7. Scarica e installa S4Me Ponte
+## 7. Installa S4Me Ponte
 
-1. Dalla pagina [Releases](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo scarica `plugin.video.s4me.bridge-<versione>.zip` (dal telefono o dal PC).
-2. Portalo sulla TV in uno di questi modi:
-   - **chiavetta USB**: copia lo zip, inserisci la chiavetta nella TV;
-   - **app per inviare file alla TV** (es. *Send Files to TV*): lo zip finisce in *Download*;
-   - **adb** (vedi [sviluppo.md](sviluppo.md)): `adb push plugin.video.s4me.bridge-<versione>.zip /sdcard/Download/`.
-3. **Add-on › Installa da file zip** → sfoglia fino allo zip (chiavetta USB, oppure *Root filesystem › sdcard › Download*) → selezionalo.
+**Add-on › Installa da file zip** → **S4Me Ponte** → **plugin.video.s4me.bridge-x.y.z.zip** (c'è sempre l'ultima versione).
 
 Kodi conferma con la notifica *S4Me Ponte – Add-on installato*. Se dice che manca una dipendenza, Stream4Me (passo 5) non è installato.
 
-Le versioni successive arrivano da sole (vedi [uso.md](uso.md#aggiornamenti-automatici)): lo zip si porta sulla TV solo la prima volta.
+Le versioni successive arrivano da sole (vedi [uso.md](uso.md#aggiornamenti-automatici)): questo passo si fa solo la prima volta.
+
+**Se la sorgente non si apre**, si può portare lo zip sulla TV a mano:
+1. Dalla pagina [Releases](https://github.com/Lurpigi/kodi-stile-stremio/releases) di questa repo scarica `plugin.video.s4me.bridge-<versione>.zip` (dal telefono o dal PC).
+2. Copialo sulla TV con una chiavetta USB, con un'app per inviare file (es. *Send Files to TV*: finisce in *Download*) o con adb (vedi [sviluppo.md](sviluppo.md)): `adb push plugin.video.s4me.bridge-<versione>.zip /sdcard/Download/`.
+3. **Add-on › Installa da file zip** → sfoglia fino allo zip (chiavetta USB, oppure *Root filesystem › sdcard › Download*) → selezionalo.
 
 ## 8. "Configura tutto"
 
@@ -131,7 +132,7 @@ Se qualcosa non va: [problemi.md](problemi.md).
 
 Dalla 0.5.0 il ponte si aggiorna da solo all'avvio di Kodi (vedi [uso.md](uso.md#aggiornamenti-automatici)). Per aggiornare a mano:
 
-1. Scarica il nuovo zip dalle release e installalo da **Installa da file zip** (sovrascrive il vecchio).
+1. Installa il nuovo zip da **Installa da file zip** → **S4Me Ponte** (sovrascrive il vecchio). Se non hai la sorgente, aggiungila come al passo 4.
 2. Se la release dice che la home è cambiata, rilancia **S4Me Ponte › Configura tutto**.
 
 ## Disinstallare / tornare indietro
