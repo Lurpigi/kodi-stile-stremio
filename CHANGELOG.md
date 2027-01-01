@@ -1,5 +1,11 @@
 # Novità
 
+## S4Me Ponte 0.8.0
+
+- **Qualità del video**: si può scegliere tra Automatica (come prima), Chiedi ogni volta, Massima, 4K, 2K, Full HD, HD e Bassa. Si cambia dalla finestra delle fonti (ultima riga, o **OK** tenuto premuto) e in Impostazioni del ponte › Riproduzione.
+- In Automatica è Kodi a scegliere: misura la velocità della connessione e non supera la risoluzione dello schermo, quindi a volte l'immagine è meno nitida. Con una qualità fissa resta la stessa per tutto il video.
+- Vale per i siti che danno più risoluzioni (StreamingCommunity, AnimeUnity, RaiPlay…). Chi ha un file solo, come AnimeSaturn, non lascia scelta.
+
 ## S4Me Ponte 0.7.0
 
 Dal clic al video in molto meno tempo e con meno passaggi.

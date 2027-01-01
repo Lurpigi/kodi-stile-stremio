@@ -21,6 +21,7 @@ import xbmcgui
 import xbmcplugin
 
 import comune
+import qualita
 import veloce
 from comune import log, log_error
 
@@ -146,12 +147,16 @@ def play(ready, handle=-1, before=None):
     def choose_quality(default_action, options, selected, video_urls):
         if len(video_urls) == 1:
             return 0
+        position = qualita.pick([platformtools.calcResolution(v[0]) % 10000 for v in video_urls])
+        if position is not None:
+            return position
         return original_choice(default_action, options, selected, video_urls)
 
     def set_player(it, listitem, mediaurl, view, strm):
         state['delivered'] = True
         if before:
             before()
+        qualita.apply(listitem)
         if config.get_setting('player_mode') not in (0, 1) or not mediaurl:
             return original_player(it, listitem, mediaurl, view, strm)
         deliver(platformtools, it, listitem, mediaurl, handle)

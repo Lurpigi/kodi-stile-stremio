@@ -72,7 +72,7 @@ Per chi usa la videoteca di Stream4Me ("Aggiungi alla videoteca"): la voce **Lib
    - sotto, lo stato: *Cerco su 3 siti… 1 completati · 2 fonti*, poi *Ricerca completata in 7 s*;
    - ogni riga è un sito: **lingua** (ITA / Sub-ITA), **episodio** trovato e, se il sito divide la stagione in parti, quale parte (es. *Stone Ocean Parte 2 · Ep. 3*). Per i film: la qualità, es. *HD*;
    - le fonti compaiono man mano: puoi sceglierne una senza aspettare le altre.
-2. Scegli una fonte e parte il video. Solo se la fonte ha più server, o più qualità, si sceglie anche quello.
+2. Scegli una fonte e parte il video. Solo se la fonte ha più server, o più qualità, si sceglie anche quello (vedi [Qualità del video](#qualità-del-video)).
 
 **Avvio automatico.** Non c'è niente da scegliere se il ponte conosce già la fonte: la stessa usata l'ultima volta per quel titolo. La finestra mostra *Apro StreamingCommunity · ITA…* e il video parte. **Indietro** in quel momento ferma l'avvio e lascia scegliere; un secondo Indietro chiude. Per avere sempre la scelta, o per far partire da solo anche un titolo con una fonte sola: **Impostazioni del ponte › Riproduzione**.
 
@@ -133,6 +133,22 @@ Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM) con la 0.
 
 Appena tornati alla home i tempi sono più lunghi (fino a 10 s), perché Kodi sta ricaricando tutte le righe.
 
+## Qualità del video
+
+Si sceglie dall'ultima riga della finestra delle fonti, tenendo premuto **OK** su una fonte, o in **Impostazioni del ponte › Riproduzione**. Vale per tutti i titoli, finché non la cambi. Se il video parte da solo, la finestra si apre con **Scegli un'altra fonte** nel menu contestuale.
+
+| Scelta | Cosa fa |
+|---|---|
+| Automatica | Decide Kodi: parte in base alla velocità misurata, può cambiare durante il video e non supera la risoluzione dello schermo. |
+| Chiedi ogni volta | Prima del video mostra le risoluzioni disponibili. Dopo 10 secondi senza risposta prende la migliore per lo schermo. |
+| Massima, 4K, 2K, Full HD, HD, Bassa | Sempre la più alta disponibile entro quel limite (con 4K, se il sito arriva al Full HD, parte il Full HD), fissa per tutto il video. Con una connessione lenta il video può fermarsi a caricare. |
+
+Cosa offrono i siti (visto a gennaio 2027; per ora il 2K e il 4K non li abbiamo trovati, le voci servono per quando ci saranno):
+- **StreamingCommunity**: 480p e 720p. Il Full HD il sito lo riserva ai suoi abbonati Premium, quindi qui non compare.
+- **AnimeUnity**: fino a 1080p.
+- **AnimeSaturn**: un file solo per episodio, a volte a bassa risoluzione (le serie vecchie anche 480p). Se si vede male, scegli AnimeUnity.
+- Nei video protetti (RaiPlay, Mediaset, Discovery+) dal Full HD in su decide Kodi in base allo schermo, perché non tutti i dispositivi li riproducono.
+
 ## Impostazioni del ponte
 
 **S4Me Ponte › Impostazioni del ponte** (o menu contestuale sull'addon › *Impostazioni*):
@@ -141,6 +157,7 @@ Appena tornati alla home i tempi sono più lunghi (fino a 10 s), perché Kodi st
 
 | Sezione | Voce | Cosa fa |
 |---|---|---|
+| Riproduzione | Qualità del video | Automatica di serie. Vedi [Qualità del video](#qualità-del-video). |
 | Riproduzione | Parti subito con l'ultima fonte usata per lo stesso titolo | Attivo di serie. Spento, la finestra delle fonti aspetta sempre la tua scelta. |
 | Riproduzione | Parti subito anche se si trova una fonte sola | Spento di serie. |
 | Ricerca | Siti in cui cercare | Sceglie i siti usati dalla finestra delle fonti. |

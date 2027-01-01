@@ -32,6 +32,9 @@ def notify(msg, heading=HEADING):
     xbmcgui.Dialog().notification(heading, msg, xbmcgui.NOTIFICATION_INFO, 5000)
 
 
+BRIDGE_ID = 'plugin.video.s4me.bridge'
+
+
 def setting(name):
     return xbmcaddon.Addon('plugin.video.s4me.bridge').getSettingBool(name)
 

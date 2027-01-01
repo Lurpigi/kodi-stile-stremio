@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings>
     <category label="Riproduzione">
+        <setting id="quality" label="Qualità del video" type="enum" values="Automatica|Chiedi ogni volta|Massima|4K (2160p)|2K (1440p)|Full HD (1080p)|HD (720p)|Bassa (480p)" default="0"/>
         <setting id="auto_play" label="Parti subito con l'ultima fonte usata per lo stesso titolo" type="bool" default="true"/>
         <setting id="auto_single" label="Parti subito anche se si trova una fonte sola" type="bool" default="false"/>
     </category>

@@ -48,6 +48,8 @@ Per quasi tutto, il primo posto da guardare è il log di Kodi: **Impostazioni �
 | Un anime non si trova (0 fonti) | Nessuno dei siti scelti lo ha, o lo divide in stagioni diverse da TMDB | Aggiungi AnimeWorld in **Siti in cui cercare**, oppure **Cerca a mano in Stream4Me**. |
 | Notifica *Errore: vedi kodi.log* | Errore nel ponte o in un sito | Cerca `Traceback` vicino alle righe `[s4me.bridge]`. |
 | La fonte diventa *Non funziona* | Il sito non risponde, o il video è stato rimosso | Scegline un'altra: la finestra resta aperta. |
+| Il video si vede poco nitido | Con la qualità Automatica Kodi può scegliere una risoluzione bassa; oppure il sito ha solo quella | Imposta **Qualità del video** su *Massima* ([uso.md](uso.md#qualità-del-video)) o prova un'altra fonte. |
+| Con la qualità Massima o Full HD il video si ferma a caricare | Connessione o TV non abbastanza veloci | Scegli *HD (720p)* o *Automatica*. |
 | Compare *Choose an option* di Stream4Me e l'avvio è lento | La riproduzione diretta è andata in errore e il ponte è passato a quella di riserva, spesso dopo un aggiornamento di Stream4Me | Scegli il server: il video parte. Segnalalo con le righe del log dopo `play inside the bridge failed`. |
 | *Unexpected error on server mixdrop: The file does not exist or has been deleted* | Il video è stato rimosso dall'hosting (capita spesso con CB01, soprattutto per le serie) | Riapri il titolo e scegli un'altra fonte; se succede sempre con lo stesso sito, toglilo da **Siti in cui cercare**. |
 

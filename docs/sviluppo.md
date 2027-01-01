@@ -11,6 +11,7 @@ plugin.video.s4me.bridge/        l'addon (quello che va nello zip)
   fonti.py                       ricerca parallela, riconoscimento titoli/stagioni, episodi
   finestra.py                    finestra delle fonti che si riempie man mano
   riproduci.py                   prepara e avvia il video con le funzioni di Stream4Me
+  qualita.py                     qualità del video (impostazione e scelta)
   serie.py                       scheda unica della serie
   righe.py                       righe della home (ROWS), come si preparano
   disegna.py                     copie delle righe e loro disegno (pochi import: va tenuto leggero)
@@ -51,7 +52,7 @@ docs/                            guide
 
 ```
 python tools/build_zip.py
-gh release create v0.7.0 dist/plugin.video.s4me.bridge-0.7.0.zip dist/plugin.video.s4me.bridge-0.7.0.zip.sha256 --title "S4Me Ponte 0.7.0" --notes-file note.md
+gh release create v0.8.0 dist/plugin.video.s4me.bridge-0.8.0.zip dist/plugin.video.s4me.bridge-0.8.0.zip.sha256 --title "S4Me Ponte 0.8.0" --notes-file note.md
 ```
 
 Alla pubblicazione, `.github/workflows/sorgente.yml` mette lo zip dell'ultima release sulla sorgente per Kodi, <https://lurpigi.github.io/kodi-stile-stremio/> (GitHub Pages). Non c'è niente da fare a mano; per rifarla: `gh workflow run sorgente.yml`.

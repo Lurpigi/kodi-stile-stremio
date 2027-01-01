@@ -15,8 +15,10 @@ import xbmc
 import xbmcgui
 
 import comune
+import qualita
 
 ACTION_BACK = (9, 10, 92, 110)      # parent dir, previous menu, back, stop... chiudono
+ACTION_MENU = 117                   # OK tenuto premuto: qualita' del video
 
 
 class FontiWindow(xbmcgui.WindowXMLDialog):
@@ -32,6 +34,8 @@ class FontiWindow(xbmcgui.WindowXMLDialog):
     def onAction(self, action):
         if action.getId() in ACTION_BACK:
             self.picker.back = True
+        elif action.getId() == ACTION_MENU:
+            self.picker.menu = True
 
 
 class _Job(object):
@@ -71,7 +75,7 @@ class Picker(object):
         self.sources, self.jobs = [], {}
         self.broken = set()                 # posizioni delle fonti che non funzionano
         self.incoming = queue.Queue()
-        self.ready, self.back, self.clicked = False, False, None
+        self.ready, self.back, self.menu, self.clicked = False, False, False, None
         self.opening = None                 # posizione della fonte che si sta aprendo
         self.message = ''
         self.manual = False
@@ -119,9 +123,17 @@ class Picker(object):
                 self.stop_auto()            # primo Indietro: niente avvio automatico, si sceglie
                 return None
             return False
+        if self.menu:
+            self.menu = False
+            if self.prepare:
+                self.choose_quality()
+            return None
         if self.clicked is not None:
             position, self.clicked = self.clicked, None
             if position >= len(self.sources):
+                if position > len(self.sources):
+                    self.menu = True
+                    return None
                 return 'manual' if self.manual else None
             self.auto = False
             self.search.resume.set()
@@ -154,6 +166,17 @@ class Picker(object):
         self.message = ''
         self.search.resume.set()
 
+    def choose_quality(self):
+        if self.auto:
+            self.stop_auto()
+        qualita.choose()
+        if self.manual:
+            self.win.getControl(10).getListItem(len(self.sources) + 1).setLabel(self.quality_label())
+
+    @staticmethod
+    def quality_label():
+        return 'Qualità del video: %s' % qualita.name()
+
     def automatic(self):
         ready = [n for n, s in enumerate(self.sources) if not s.needs_choice and n not in self.broken]
         choice = self.search.target.memory.choice
@@ -183,6 +206,9 @@ class Picker(object):
                     self.jobs[0] = _Job(self.prepare, src)      # intanto che si sceglie
         if self.search.finished and not self.manual and self.incoming.empty():
             self._add(self.manual_label, 'Apre la ricerca di Stream4Me', 'DefaultAddonsSearch.png')
+            if self.prepare:
+                self._add(self.quality_label(), 'Vale per tutti i titoli; si apre anche tenendo premuto OK su una fonte',
+                          'DefaultAddonVideo.png')
             self.manual = True
             if not self.sources:
                 self.win.setFocusId(10)
