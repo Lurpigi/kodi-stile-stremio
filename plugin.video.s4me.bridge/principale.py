@@ -12,6 +12,7 @@ URL accettati (plugin://plugin.video.s4me.bridge/?...):
   mode=apri&item=<elemento>     apre un elemento di Stream4Me gia' pronto, senza cercarlo
   mode=cerca                    pagina di ricerca, con i titoli aperti di recente (cerca.py)
   mode=lista&item=<elemento>    lista di Stream4Me come riga (home create prima della 0.7)
+  mode=prossimo                 tasto "successivo" durante un video (main.py)
   mode=setup                    "Configura tutto" (setup.py)
   mode=trakt                    collega Trakt
   mode=siti, mode=siti_predefiniti   siti usati dalla ricerca (siti.py)

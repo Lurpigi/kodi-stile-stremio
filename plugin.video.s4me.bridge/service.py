@@ -5,7 +5,7 @@
   controlla se nella videoteca di Stream4Me e' cambiato qualcosa (vedi libreria.py).
 - Aggiorna le righe scadute della home, quando non si sta guardando un video, e quelle
   personali dopo ogni video (vedi righe.py). Il lavoro lo fa un processo a parte, che finisce.
-- All'avvio di Kodi controlla se c'e' una nuova versione del ponte (vedi aggiorna.py).
+- All'avvio di Kodi sistema il tasto "precedente" della skin (vedi tasto.py) e controlla se c'e' una nuova versione del ponte (vedi aggiorna.py).
 
 All'avvio la home carica tutte le righe insieme, mentre partono i servizi di tutti gli addon, e
 Python usa un solo core per tutti: qui si aspetta, prima ancora di importare gli altri moduli.
@@ -63,8 +63,10 @@ def main():
     import libreria
     import memoria
     import righe
+    import tasto
     from comune import BRIDGE
-    if attempt(home.migrate):
+    changed = [attempt(home.migrate), attempt(tasto.install)]
+    if any(changed) and not player.isPlayingVideo():
         home.reload_skin()
     attempt(libreria.watch)
     update_checked = False

@@ -4,6 +4,7 @@
         <setting id="quality" label="Qualità del video" type="enum" values="Automatica|Chiedi ogni volta|Massima|4K (2160p)|2K (1440p)|Full HD (1080p)|HD (720p)|Bassa (480p)" default="0"/>
         <setting id="auto_play" label="Parti subito con l'ultima fonte usata per lo stesso titolo" type="bool" default="true"/>
         <setting id="auto_single" label="Parti subito anche se si trova una fonte sola" type="bool" default="false"/>
+        <setting id="next_button" label="Pulsante Prossimo episodio, prima della fine" type="enum" values="Automatico (2 minuti anime, 1 minuto serie)|30 secondi|1 minuto|2 minuti|3 minuti|5 minuti|Mai" default="0"/>
     </category>
     <category label="Ricerca">
         <setting label="Siti in cui cercare" type="action" option="close"

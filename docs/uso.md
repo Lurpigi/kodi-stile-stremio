@@ -133,6 +133,20 @@ Tempi con i siti predefiniti, misurati sulla TV di prova (1 GB di RAM) con la 0.
 
 Appena tornati alla home i tempi sono più lunghi (fino a 10 s), perché Kodi sta ricaricando tutte le righe.
 
+## Prossimo episodio
+
+Guardando una serie o un anime si cambia episodio senza tornare alla home, con la stessa fonte.
+
+**In ogni momento, dal menu del video.** Premi **OK** durante il video per aprire il menu, poi:
+- **⏭** (tre volte a destra dalla pausa): episodio successivo;
+- **⏮** (due volte a sinistra dalla pausa): episodio precedente.
+
+Se il telecomando ha il tasto "traccia successiva", vale come ⏭ anche senza aprire il menu.
+
+**Verso la fine, con il pulsante.** In basso a destra compare **Prossimo episodio**: **OK** lo fa partire, **Indietro** nasconde il pulsante e il telecomando torna a comandare il video. Di serie compare 2 minuti prima della fine per gli anime (e i cartoni) e 1 minuto per le altre serie. In **Impostazioni del ponte › Riproduzione** si sceglie da 30 secondi a 5 minuti, o *Mai*: ⏭ e ⏮ funzionano comunque.
+
+Se *Parti subito con l'ultima fonte* è spento, si apre la finestra delle fonti. Questi tasti non cambiano episodio nei video aperti dalle righe di Stream4Me e dalla Libreria, né quando l'episodio dopo non è ancora uscito.
+
 ## Qualità del video
 
 Si sceglie dall'ultima riga della finestra delle fonti, tenendo premuto **OK** su una fonte, o in **Impostazioni del ponte › Riproduzione**. Vale per tutti i titoli, finché non la cambi. Se il video parte da solo, la finestra si apre con **Scegli un'altra fonte** nel menu contestuale.
@@ -160,6 +174,7 @@ Cosa offrono i siti (visto a gennaio 2027; per ora il 2K e il 4K non li abbiamo 
 | Riproduzione | Qualità del video | Automatica di serie. Vedi [Qualità del video](#qualità-del-video). |
 | Riproduzione | Parti subito con l'ultima fonte usata per lo stesso titolo | Attivo di serie. Spento, la finestra delle fonti aspetta sempre la tua scelta. |
 | Riproduzione | Parti subito anche se si trova una fonte sola | Spento di serie. |
+| Riproduzione | Pulsante Prossimo episodio, prima della fine | Automatico di serie. Vedi [Prossimo episodio](#prossimo-episodio). |
 | Ricerca | Siti in cui cercare | Sceglie i siti usati dalla finestra delle fonti. |
 | Ricerca | Ripristina i siti predefiniti | StreamingCommunity, AnimeUnity e AnimeSaturn. |
 | Ricerca | Ricorda i titoli aperti e mostrali in Cerca | Attivo di serie. Spento, Cerca parte vuota e non si registra più niente. |

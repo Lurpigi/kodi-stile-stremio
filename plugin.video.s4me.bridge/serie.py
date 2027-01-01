@@ -377,15 +377,17 @@ class Card(object):
         if not outcome:
             return True
         self.close()
-        if not avvio.follow(target):
+        followed = avvio.follow(target, self.sites)
+        if followed is None:
             return False                        # nel frattempo e' partito un altro video
         last = self.target.memory.last
-        if last and last != [season, episode]:
-            seen = self.watched.get(season, set()) | {episode}
-            self.store.put('visti', str(season), sorted(seen))
-            self.store.save()
-            self.set_watched(season, seen)
-        self.wanted = last or [season, episode]
+        for number, watched in followed:
+            if last and last != [number, watched]:
+                seen = self.watched.get(number, set()) | {watched}
+                self.store.put('visti', str(number), sorted(seen))
+                self.set_watched(number, seen)
+        self.store.save()
+        self.wanted = last or followed[-1]
         return True
 
 

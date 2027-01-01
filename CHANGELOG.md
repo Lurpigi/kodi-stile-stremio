@@ -1,5 +1,13 @@
 # Novità
 
+## S4Me Ponte 0.9.0
+
+- **Episodio successivo e precedente dal menu del video**: durante una serie o un anime i tasti ⏭ e ⏮ del menu del lettore passano in ogni momento all'episodio dopo o a quello prima, con la stessa fonte e senza tornare alla home.
+- **Pulsante Prossimo episodio** verso la fine: **OK** passa all'episodio dopo, **Indietro** lo nasconde. Compare 2 minuti prima della fine per gli anime e 1 minuto per le altre serie; il tempo si cambia, o il pulsante si spegne, in Impostazioni del ponte › Riproduzione.
+- Al prossimo episodio si passa solo se esiste ed è già uscito.
+- Nuova icona.
+- Per il tasto ⏮ il ponte cambia una riga della skin Arctic: Zephyr - Reloaded (la skin si ricarica da sola al primo avvio). Fuori dagli episodi aperti dal ponte il tasto fa quello di prima.
+
 ## S4Me Ponte 0.8.0
 
 - **Qualità del video**: si può scegliere tra Automatica (come prima), Chiedi ogni volta, Massima, 4K, 2K, Full HD, HD e Bassa. Si cambia dalla finestra delle fonti (ultima riga, o **OK** tenuto premuto) e in Impostazioni del ponte › Riproduzione.

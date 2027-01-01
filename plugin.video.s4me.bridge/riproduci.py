@@ -194,7 +194,11 @@ def deliver(platformtools, item, listitem, mediaurl, handle):
     else:
         if start:
             listitem.setProperty('StartOffset', str(start))
-        xbmc.Player().play(mediaurl, listitem)
+        # dalla coda, e non da solo: cosi' il tasto "successivo" funziona (prossimo.py)
+        playlist = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+        playlist.clear()
+        playlist.add(mediaurl, listitem)
+        xbmc.Player().play(playlist, startpos=0)
     wait_playing(20)
     if not mediaurl.startswith('plugin'):
         xbmc_videolibrary.mark_auto_as_watched(item)

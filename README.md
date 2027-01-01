@@ -1,3 +1,5 @@
+<img src="plugin.video.s4me.bridge/icon.png" width="110" align="right" alt="Icona di S4Me Ponte">
+
 # Kodi in stile Stremio, con Stream4Me
 
 Trasforma Kodi su Android TV in una home a poster simile a Stremio, **senza torrent**:
@@ -5,7 +7,7 @@ Trasforma Kodi su Android TV in una home a poster simile a Stremio, **senza torr
 - **righe di copertine** per Film, Serie TV e Anime: tendenze, consigliati e "Continua a guardare" da Trakt, novità di StreamingCommunity e AnimeUnity;
 - **menu a sinistra**: da qualsiasi riga basta premere ← (o Indietro) per tornarci;
 - scegli un film, o un episodio dalla **scheda unica** della serie: una finestra si riempie **man mano** con i siti di [Stream4Me](https://stream4me.github.io/) che lo hanno, già sull'episodio giusto. Scegli sito e lingua e parte il video;
-- gli **episodi successivi partono da soli** con la stessa fonte, senza cercare di nuovo;
+- gli **episodi successivi partono da soli** con la stessa fonte, senza cercare di nuovo, e durante un video si passa al **successivo o al precedente** dal menu del lettore;
 - **Cerca** ha la tastiera a sinistra e i risultati a destra, che cambiano a ogni lettera, e ricorda i titoli aperti di recente;
 - **Trakt** registra cosa guardi, così "Continua a guardare", "Prossimi episodi" e i consigliati si aggiornano da soli.
 

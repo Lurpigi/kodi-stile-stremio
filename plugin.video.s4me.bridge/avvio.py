@@ -13,6 +13,7 @@ import comune
 import cronologia
 import finestra
 import fonti
+import prossimo
 import riproduci
 import veloce
 from comune import log, log_error, notify
@@ -180,30 +181,107 @@ def open_item(url, handle):
 
 # ---------------------------------------------------------------- dopo l'avvio
 
-def follow(target):
+def follow(target, sites=None):
+    """Segue il video fino alla fine e, se l'utente lo chiede, passa agli episodi dopo.
+
+    Ritorna i numeri [stagione, episodio] degli episodi seguiti, l'ultimo per ultimo, o None se
+    nel frattempo e' partito un altro video o si e' andati a cercare a mano.
+    """
+    followed = [[target.season, target.episode]]
+    offer = True
+    while True:
+        outcome = watch(target, offer)
+        if outcome in ('ended', 'other'):
+            return followed if outcome == 'ended' else None
+        following, queue = outcome
+        back = queue.pressed() == prossimo.PREVIOUS
+        curtain = prossimo.Curtain(heading(following), 'Episodio precedente' if back else 'Prossimo episodio')
+        stopped = None
+
+        def change():
+            curtain.open()
+            stop_video(stopped)
+
+        try:
+            if queue.pressed():             # dal menu del video
+                curtain.open()
+                queue.answer()              # con "successivo" Kodi lo ferma da solo
+                if back:
+                    xbmc.Player().stop()
+                wait_stopped()
+                stopped = time.time()
+            answer = choose_and_play(following, sites=sites, before=change)
+        finally:
+            curtain.close()
+            queue.answer()
+        if answer == 'manual':
+            import principale
+            stop_video()
+            principale.open_manual_search('tv', target.query)
+            return None
+        if answer:
+            target, offer = following, True
+            if back:
+                followed.pop()              # lasciato a meta': non e' visto
+            followed.append([target.season, target.episode])
+        elif not xbmc.Player().isPlayingVideo():
+            return followed
+        else:
+            offer = False               # scelta chiusa: si resta sul video di prima
+
+
+def wait_stopped():
+    player, monitor = xbmc.Player(), xbmc.Monitor()
+    for _ in range(50):
+        if not player.isPlaying() or monitor.waitForAbort(0.1):
+            break
+
+
+def stop_video(stopped=None):
+    """Ferma l'episodio in corso e da' il tempo a Stream4Me e a Trakt di accorgersene: senza,
+    prenderebbero il video nuovo per quello di prima. stopped: quando si e' gia' fermato."""
+    if xbmc.Player().isPlaying():
+        xbmc.Player().stop()
+        wait_stopped()
+        stopped = time.time()
+    if stopped:
+        xbmc.Monitor().waitForAbort(max(0.01, 1.5 - (time.time() - stopped)))
+
+
+def watch(target, offer=True):
     """Aspetta la fine del video. Se l'episodio e' stato visto, ricorda il successivo.
 
-    Ritorna False se nel frattempo e' partito un altro video.
+    'ended', 'other' se nel frattempo e' partito un altro video, o (titolo da aprire, coda) se si
+    e' chiesto un altro episodio, dal pulsante o dal menu (il video e' ancora in corso).
     """
     if target.kind != 'tv' or not riproduci.wait_playing(30):
-        return True
+        return 'ended'
     player, monitor = xbmc.Player(), xbmc.Monitor()
     position = total = 0
     mine = None
-    while player.isPlayingVideo() and not monitor.waitForAbort(2):
-        try:
-            playing = player.getPlayingFile()
-            mine = mine or playing
-            if playing != mine:
-                return False
-            position, total = player.getTime(), player.getTotalTime()
-        except RuntimeError:
-            break
+    button = prossimo.Offer(target, next_episode(target), previous_episode(target)) if offer else None
+    try:
+        while player.isPlayingVideo() and not monitor.waitForAbort(0.2 if button and button.busy() else 1):
+            try:
+                playing = player.getPlayingFile()
+                mine = mine or playing
+                if playing != mine:
+                    return 'other'
+                position, total = player.getTime(), player.getTotalTime()
+            except RuntimeError:
+                break
+            if button and button.update(position, total):
+                return button.wanted(), button.queue
+    finally:
+        if button:
+            button.finish()
+    if button and button.queue.pressed():       # si e' fermato prima che ce ne accorgessimo
+        return button.wanted(), button.queue
     if total and position / total >= WATCHED:
         target.memory.remember(last=next_episode(target))
         target.memory.save()
         log('episode finished: next is %s' % target.memory.last)
-    return True
+    return 'ended'
 
 
 def next_episode(target):
@@ -211,3 +289,11 @@ def next_episode(target):
     if target.episode >= count and (target.season + 1) in target.seasons:
         return [target.season + 1, 1]
     return [target.season, target.episode + 1]
+
+
+def previous_episode(target):
+    """[stagione, episodio] prima di questo, o None."""
+    if target.episode > 1:
+        return [target.season, target.episode - 1]
+    count = (target.seasons.get(target.season - 1) or {}).get('count') or 0
+    return [target.season - 1, count] if target.season > 1 and count else None
